@@ -1,2 +1,42 @@
-# redox-cancer-research
-Project REDOX: a cited evidence review of pharmacological ascorbate as a hydrogen peroxide pro-drug in oncology, and an audit of proposed fungal and royal jelly adjuncts.
+# Project REDOX — Pharmacological Ascorbate, Peroxide Selectivity & Feasible Fungal Adjuvant Routes
+
+**Project Lead:** Amanda (Mandi) McCartan  
+**Last Verified:** December 31, 2026 (all PMIDs and DOIs verified against NCBI PubMed E-utilities and Crossref; clinical trial statuses verified against ClinicalTrials.gov API v2)
+
+> **Safety & Scope Statement:** This repository contains **literature and evidence-quality research only**. Nothing in this repository is medical advice, a clinical protocol, or a formulation. Direct systemic hydrogen peroxide is dangerous and non-viable; **nothing described here is to be attempted outside controlled clinical research.**
+
+---
+
+## Core Hypothesis (Plain Language)
+
+Hydrogen peroxide (H₂O₂) is cytotoxic to any cell, so therapeutic utility depends entirely on **selectivity**. Many tumors clear H₂O₂ more slowly than matched normal tissues due to lower or heterogeneous catalase and peroxiredoxin activity (Doskey et al. *Redox Biol* 2016, PMID `27833040`; Klingelhoeffer et al. *BMC Complement Altern Med* 2012, PMID `22551313`) and carry elevated labile intracellular iron that converts H₂O₂ into hydroxyl radicals via Fenton chemistry (Schoenfeld et al. *Cancer Cell* 2017, PMID `28366679`).
+
+Because direct systemic H₂O₂ is destroyed instantly by blood catalase and causes lethal gas emboli, the serious clinical delivery route is **pharmacological high-dose intravenous (IV) ascorbate** (reaching 10–20 mM plasma concentrations, compared with ~150 µM oral ceiling), which auto-oxidizes in extracellular fluid to generate a localized H₂O₂ flux in tumor tissue (Chen et al. *PNAS* 2005, PMID `16157892`; Chen et al. *PNAS* 2007, PMID `17502596`).
+
+## Current Evidence Status
+
+- **Strongest clinical signal:** Randomized phase II trial in metastatic pancreatic ductal adenocarcinoma (PDAC) adding 75 g IV ascorbate to gemcitabine/nab-paclitaxel improved median overall survival from **8.3 to 16.0 months** without added toxicity (Bodeker et al. *Redox Biol* 2024, PMID `39369582`). In glioblastoma, T2*-weighted MRI iron imaging stratified ascorbate response (Petronek et al. *Clin Cancer Res* 2024, PMID `37773633`).
+- **Counter-evidence and limits:** The largest modern trial — VITALITY, a 442-patient phase III RCT in unselected metastatic colorectal cancer — **missed its primary mPFS endpoint** (8.6 vs. 8.3 mo, P = 0.10; Wang et al. *Clin Cancer Res* 2022, PMID `35929990`). IV ascorbate monotherapy produced **zero objective responses** (Stephenson et al. *Cancer Chemother Pharmacol* 2013, PMID `23670640`). Acquired ascorbate resistance in PDAC upregulates H₂O₂ detoxification and drives **EMT, invasion, and metastasis** in vivo (Pope et al. *Redox Biol* 2025, PMID `40440794`).
+- **ML modeling reality:** No public pharmacogenomics dataset (DepMap, GDSC, CTRP, PRISM) screens ascorbate in the millimolar range where H₂O₂ cytotoxicity operates. Therefore, **zero validated predictive models exist**, and the scientifically honest computational deliverable is a **multi-omic redox/iron feature-characterization report** (see [`docs/modeling-feasibility.md`](docs/modeling-feasibility.md)).
+
+## What Is Live vs. What Is Closed
+
+This repository focuses on **feasible, evidence-grounded routes** while preserving ruled-out dead ends separately as documented negative findings:
+
+- **LIVE (Primary Recommendation) — Sequenced immune priming after ascorbate-induced immunogenic cell death (ICD):** High-dose IV vitamin C induces ROS-dependent calreticulin exposure and HMGB1 release, recruiting CD8⁺ T cells and NK cells (Cavaliere et al. *Mol Cancer Res* 2026, PMID `42975979`; Magrì et al. *Sci Transl Med* 2020, PMID `32102933`). Separately, oral turkey tail **PSK** (*Trametes versicolor*) is a specific TLR2 agonist whose antitumor effect requires those exact CD8⁺ T-cell and NK-cell populations (Lu et al. *Clin Cancer Res* 2011, PMID `21068144`), with adjuvant RCT survival signals in resected gastric (Oba et al. 2007, PMID `17106715`) and colorectal cancer (Sakamoto et al. 2006, PMID `16133112`).
+- **LIVE BUT ORPHANED — Direct fungal + ascorbate co-exposure:** Anchored by **Satoh et al. (*Anticancer Res* 1996, PMID `8917416`)**, who showed by ESR spectroscopy that PSK + ascorbate increased ascorbyl radical intensity and enhanced cytotoxicity in leukemia and glioblastoma lines — never followed up in 30 years and missing healthy-cell selectivity controls. Three Maitake D-fraction + vitamin C papers (PMID `20360893`, `23341484`, `27151580`) used sub-millimolar concentrations (200 µM–0.3 mM) below the pharmacological peroxide range and lacked healthy-cell controls. **Key convergence:** turkey tail PSK is implicated in **both** top live routes, making it the single fungal candidate worth serious attention.
+- **LIVE (Secondary, Preclinical Only) — Defined fungal small-molecule ferroptosis sensitization:** Cordycepin (PMID `42033088`, `41510324`) and ganoderic acid D / aqueous *Ganoderma* spore fractions (PMID `37180834`, `43233733`) induce GPX4-down / iron-dependent ferroptosis in xenografts, converging with ascorbate's Fenton mechanism.
+- **CLOSED (Documented Dead Ends, preserved in [`docs/dead-ends.md`](docs/dead-ends.md)):** Direct H₂O₂ co-formulation (oxidizes proteins and depolymerizes β-glucans; PMID `27987894`, `30722875`, `26242787`); antioxidant/cytoprotective antagonism from high-ergothioneine/GSH whole extracts (PMID `28530594`, `8615839`); and **royal jelly / 10-HDA** (zero combination evidence, cytoprotective antagonism in PMID `34884772`/`35711556`, and fatal human pharmacokinetics in Yamaga et al. 2019, PMID `35548266`).
+
+## Repository Structure
+
+| File | Contents |
+|---|---|
+| [`docs/live-routes.md`](docs/live-routes.md) | **Feasible LIVE routes only** — verified evidence, open questions, and exact next experiments/analyses |
+| [`docs/core-evidence-register.md`](docs/core-evidence-register.md) | 20-entry verified core pharmacological ascorbate / H₂O₂ mechanistic & clinical evidence register |
+| [`docs/safety-constraints.md`](docs/safety-constraints.md) | Hard clinical safety boundaries (G6PD deficiency, oxalate nephropathy, iron overload, glucometer interference) |
+| [`docs/clinical-trials.md`](docs/clinical-trials.md) | Active and terminated pharmacologic ascorbate oncology trials (ClinicalTrials.gov API v2, Dec 31, 2026) |
+| [`docs/modeling-feasibility.md`](docs/modeling-feasibility.md) | Why no validated ML model is possible today, and the DepMap/TCGA/HPA redox-iron feature-characterization plan |
+| [`docs/citation-audit.md`](docs/citation-audit.md) | 25/25 citation verification audit and PubMed/Crossref verification methodology |
+| [`docs/contribution-path.md`](docs/contribution-path.md) | Independent computational researcher path (Zenodo/OSF DOI, bioRxiv, targeted academic outreach) |
+| [`docs/dead-ends.md`](docs/dead-ends.md) | **Preserved negative findings** — CLOSED and WEAK routes (including royal jelly) and search-string audit |
