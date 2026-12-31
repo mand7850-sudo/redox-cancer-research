@@ -1,0 +1,11 @@
+{
+"cohort": "TCGA TARGET GTEx", 
+"label": "RSEM tpm", 
+"wrangling_procedure": "Data (file names: *.rsem_genes.results) are downloaded, tpm values are extracted, log2(x+0.001) transformed, and combined.", 
+"version": "2016-09-03",
+"dataProducer": "UCSC TOIL RNA-seq recompute", 
+"type": "genomicMatrix", 
+"unit": "log2(tpm+0.001)", 
+"dataSubType": "gene expression RNAseq",
+":probeMap":"/probeMap/gencode.v23.annotation.gene.probemap"
+}

@@ -1,0 +1,88 @@
+{
+  "generated_utc": "2026-12-31T23:36:36Z",
+  "source": "UCSC Xena Toil RNA-seq Recompute (TCGA TARGET GTEx)",
+  "dataset_metadata": {
+    "cohort": "TCGA TARGET GTEx",
+    "label": "RSEM tpm",
+    "wrangling_procedure": "Data (file names: *.rsem_genes.results) are downloaded, tpm values are extracted, log2(x+0.001) transformed, and combined.",
+    "version": "2016-09-03",
+    "dataProducer": "UCSC TOIL RNA-seq recompute",
+    "type": "genomicMatrix",
+    "unit": "log2(tpm+0.001)",
+    "dataSubType": "gene expression RNAseq",
+    ":probeMap": "/probeMap/gencode.v23.annotation.gene.probemap"
+  },
+  "genes": [
+    "CAT",
+    "PRDX1",
+    "PRDX2",
+    "PRDX3",
+    "PRDX4",
+    "PRDX5",
+    "PRDX6",
+    "GPX1",
+    "GPX2",
+    "GPX3",
+    "GPX4",
+    "TXN",
+    "TXNRD1",
+    "SOD1",
+    "SOD2",
+    "G6PD",
+    "NFE2L2",
+    "KEAP1",
+    "SLC2A1",
+    "SLC23A1",
+    "SLC23A2",
+    "FTH1",
+    "FTL",
+    "TFRC",
+    "STEAP3",
+    "SLC40A1",
+    "TLR2",
+    "TLR4",
+    "CD8A",
+    "GZMB",
+    "NKG7",
+    "PRF1"
+  ],
+  "files": [
+    {
+      "file": "TcgaTargetGTEX_phenotype.txt.gz",
+      "url": "https://toil.xenahubs.net/download/TcgaTargetGTEX_phenotype.txt.gz",
+      "size_bytes": 135753,
+      "sha256": "ba4d4461cff0fe5e91cc3e58f793aa47ff3c5d6fbf77d65ccff5a07231aaf2db"
+    },
+    {
+      "file": "TCGA_GTEX_category.txt",
+      "url": "https://toil.xenahubs.net/download/TCGA_GTEX_category.txt",
+      "size_bytes": 740889,
+      "sha256": "dd15689244609202eb7b475ce61072aae95a9e992325992ee31ff58a8f763bc6"
+    },
+    {
+      "file": "gencode.v23.annotation.gene.probemap",
+      "url": "https://toil.xenahubs.net/download/probeMap/gencode.v23.annotation.gene.probemap",
+      "size_bytes": 3244244,
+      "sha256": "6783ea58791ae876efb697889a042cc7be8e32e40fc01191c622ef25d9416931"
+    },
+    {
+      "file": "TcgaTargetGtex_rsem_gene_tpm.json",
+      "url": "https://toil.xenahubs.net/download/TcgaTargetGtex_rsem_gene_tpm.json",
+      "size_bytes": 436,
+      "sha256": "8f269199fe29f3b906a4874f87ef0be4256e4aa9a6a4a5cd4f7b9e99d638d41b"
+    },
+    {
+      "file": "toil_32genes_rsem_tpm.tsv.gz",
+      "url": "https://toil.xenahubs.net/data/ (dataset=TcgaTargetGtex_rsem_gene_tpm, 32 genes x 19131 samples)",
+      "size_bytes": 1396267,
+      "sha256": "0902bca945264cbe96ed01180a24d9381cd30b8655b9de201ddc75a6f6bc9237",
+      "query_metadata": {
+        "hub": "https://toil.xenahubs.net",
+        "dataset": "TcgaTargetGtex_rsem_gene_tpm",
+        "n_samples": 19131,
+        "n_genes": 32,
+        "cached": true
+      }
+    }
+  ]
+}

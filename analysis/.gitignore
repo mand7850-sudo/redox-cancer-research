@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Raw downloaded datasets (reproducible via src/download_data.py; checksums tracked in data/SHA256SUMS.txt)
+data/*.gz
+data/*.txt
+!data/SHA256SUMS.txt
+data/*.probemap
+data/*.json
+!data/MANIFEST.json
+!data/TcgaTargetGtex_rsem_gene_tpm.json
