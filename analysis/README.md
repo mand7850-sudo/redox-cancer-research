@@ -1,4 +1,4 @@
-# Project REDOX — Harmonized TCGA + GTEx Redox Window & TLR2 Characterization
+# Project MARNOX — Harmonized TCGA + GTEx Redox Window & TLR2 Characterization
 
 **Author:** Amanda (Mandi) McCartan (Independent Researcher)  
 **Scope:** Reproducible, descriptive pan-cancer transcriptomic characterization of (a) a composite **predicted redox therapeutic window** (peroxide-clearance deficit + labile-iron shift in primary tumors relative to matched normal tissue) and (b) **TLR2** expression (the innate immune receptor for *Trametes versicolor* polysaccharide-K, PSK) across 27 TCGA cancer types.

@@ -11,7 +11,7 @@
 
 ## 1. Purpose & Hypothesis Context
 
-Project REDOX investigates a sequenced two-arm hypothesis built on a standard-of-care oncology backbone:
+Project MARNOX investigates a sequenced two-arm hypothesis built on a standard-of-care oncology backbone:
 1. **Oxidative strike:** Pharmacological IV ascorbate acting as an extracellular H₂O₂ pro-drug, whose tumor vulnerability is attributed to lower/heterogeneous peroxide clearance (especially catalase, `CAT`) and disrupted labile iron homeostasis driving Fenton chemistry (Chen et al., *PNAS* 2005, PMID `16157892`; Doskey et al., *Redox Biol* 2016, PMID `27833040`; Schoenfeld et al., *Cancer Cell* 2017, PMID `28366679`).
 2. **Sequenced immune priming:** *Trametes versicolor* polysaccharide-K (PSK) acting through **TLR2** to recruit NK and CD8⁺ T-cell effectors (Lu et al., *Clin Cancer Res* 2011, PMID `21068144`) after ascorbate-induced immunogenic cell death.
 
@@ -136,4 +136,4 @@ Ranking stability was verified across four alternative specifications (`analysis
 2. **mRNA $\neq$ protein $\neq$ enzymatic activity:** Catalase activity, peroxiredoxin hyperoxidation state, intracellular GSH/NADPH redox ratios, and the free labile iron pool ($Fe^{2+}$) are heavily regulated post-transcriptionally.
 3. **Bulk tissue $\neq$ single-cell:** As demonstrated directly by the `PAAD` and `GBM` benchmark disagreements, bulk RNA-seq conflates malignant cells with normal parenchymal cells, fibroblasts, and macrophages (which also drive much of bulk `TLR2` expression). Single-cell RNA-seq deconvolution is a logical next computational step.
 4. **Cross-cohort technical & anatomical caveats:** Even in UCSC Xena's harmonized Toil pipeline, residual GTEx-vs-TCGA collection differences (post-mortem ischemia vs. surgical resection) exist, and some normal cohorts are small (`CESC` $n=13$) or TCGA-adjacent-only (`HNSC` $n=44$).
-5. **Preclinical validation remains mandatory:** The decisive test for Project REDOX remains a wet-lab experiment pairing pharmacological-range ascorbate with standardized PSK in tumor cells and matched nonmalignant comparators (e.g., `KIRC`, `HNSC`, `LUSC`, or `CESC` models alongside `GBM`/`PAAD` benchmarks).
+5. **Preclinical validation remains mandatory:** The decisive test for Project MARNOX remains a wet-lab experiment pairing pharmacological-range ascorbate with standardized PSK in tumor cells and matched nonmalignant comparators (e.g., `KIRC`, `HNSC`, `LUSC`, or `CESC` models alongside `GBM`/`PAAD` benchmarks).

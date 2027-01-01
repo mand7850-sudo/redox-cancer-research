@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single deterministic entry point for the Project REDOX computational characterization.
+"""Single deterministic entry point for the Project MARNOX computational characterization.
 
 Reproduces everything end-to-end:
   1. Downloads (or verifies checksums of) harmonized UCSC Xena Toil TCGA + GTEx data.
@@ -109,7 +109,7 @@ def run_pipeline(force_download: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run Project REDOX TCGA+GTEx characterization.")
+    parser = argparse.ArgumentParser(description="Run Project MARNOX TCGA+GTEx characterization.")
     parser.add_argument("--force-download", action="store_true", help="Re-download raw files from UCSC Xena.")
     args = parser.parse_args()
     run_pipeline(force_download=args.force_download)

@@ -6,7 +6,7 @@
 
 ## 1. Where a Non-Clinician With Cybersecurity Training Actually Has an Edge
 Most independent science enthusiasts fail by trying to invent a new treatment or train an unvalidated ML model on bad data. By contrast, **cybersecurity training translates directly into high-value computational meta-science**:
-- **Data provenance & integrity auditing** (verifying hashes, release versions, license compliance, cell-line contamination like SMMC-7721/HeLa, and preventing data leakage — which Project REDOX's `audit.py` already begins doing).
+- **Data provenance & integrity auditing** (verifying hashes, release versions, license compliance, cell-line contamination like SMMC-7721/HeLa, and preventing data leakage — which Project MARNOX's `audit.py` already begins doing).
 - **Reproducible pipelines & open-source tooling** (clean Python/R scripts, pinned versions, automated tests, transparent negative-result logging).
 - **Systematic evidence mapping & gap analysis** (turning scattered literature into machine-readable, verified tables with zero hallucinated citations).
 
