@@ -1,4 +1,4 @@
-"""Publication-quality PNG and SVG figures for Project REDOX."""
+"""Publication-quality PNG and SVG figures for Project MARNOX."""
 
 from __future__ import annotations
 

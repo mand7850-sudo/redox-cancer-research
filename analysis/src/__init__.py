@@ -1,1 +1,1 @@
-"""Project REDOX: Harmonized TCGA + GTEx Redox Window & TLR2 Characterization."""
+"""Project MARNOX: Harmonized TCGA + GTEx Redox Window & TLR2 Characterization."""

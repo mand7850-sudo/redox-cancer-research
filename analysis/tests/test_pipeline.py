@@ -1,4 +1,4 @@
-"""Pytest suite for Project REDOX data loading and scoring functions."""
+"""Pytest suite for Project MARNOX data loading and scoring functions."""
 
 from __future__ import annotations
 
