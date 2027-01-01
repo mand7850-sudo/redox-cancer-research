@@ -1,6 +1,6 @@
 # Pan-Cancer Redox Therapeutic Window & TLR2 Overlap Analysis (TCGA + GTEx)
 
-**Author:** Amanda (Mandi) McCartan (Independent Researcher)  
+**Author:** Amanda Rae Baker (Independent Researcher)  
 **Date:** December 31, 2026  
 **Code & Reproducibility:** `analysis/run_all.py` (deterministic, `RANDOM_SEED = 42`; 6/6 `pytest` checks passing)  
 **Data Source:** UCSC Xena Toil RNA-seq Recompute (`TcgaTargetGtex_rsem_gene_tpm`, version `2016-09-03`, `log2(TPM + 0.001)`, GENCODE v23)
@@ -41,16 +41,16 @@ All values are in `log2(TPM + 0.001)`. For each primary tumor sample $i$ in coho
 
 | Rank | Code | Tumor Type | $n_{\text{T}} / n_{\text{N}}$ | Redox Median (95% CI) | Redox IQR | Clearance Deficit | CAT Deficit (IQR) | Iron Shift | TLR2 Rank |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **PCPG** | Pheochromocytoma & Paraganglioma | 177 / 131 | **+1.25** (+1.14, +1.35) | 0.60 | +0.73 | +3.11 (1.41) | +1.54 | 26 |
-| **2** | **CESC** | Cervical & Endocervical Cancer | 304 / 13 | **+0.87** (+0.78, +0.97) | 0.69 | -0.20 | +1.65 (1.28) | +2.02 | 9 |
-| **3** | **ACC** | Adrenocortical Cancer | 77 / 128 | **+0.67** (+0.45, +0.86) | 0.75 | +0.62 | +1.73 (1.24) | +0.23 | 22 |
-| **4** | **BLCA** | Bladder Urothelial Carcinoma | 407 / 28 | **+0.63** (+0.57, +0.70) | 0.62 | +0.27 | +0.95 (1.03) | +0.91 | 15 |
-| **5** | **UCS** | Uterine Carcinosarcoma | 57 / 78 | **+0.55** (+0.41, +0.71) | 0.53 | -0.18 | +1.02 (1.07) | +1.32 | 21 |
-| **6** | **HNSC** | Head & Neck Squamous Cell Carcinoma | 518 / 44 | **+0.45** (+0.40, +0.52) | 0.56 | +0.15 | +0.12 (1.04) | +0.79 | 5 |
-| **7** | **UCEC** | Uterine Corpus Endometrioid Carcinoma | 180 / 101 | **+0.31** (+0.17, +0.43) | 0.73 | -0.50 | +0.76 (1.27) | +1.25 | 17 |
-| **8** | **KIRC** | Kidney Clear Cell Carcinoma | 530 / 100 | **+0.24** (+0.18, +0.32) | 0.67 | +0.42 | +1.05 (1.01) | +0.02 | 4 |
+| **1** | **PCPG** | Pheochromocytoma & Paraganglioma | 177 / 131 | **+1.25** (+1.17, +1.37) | 0.60 | +0.73 | +3.11 (1.44) | +1.54 | 26 |
+| **2** | **CESC** | Cervical & Endocervical Cancer | 304 / 13 | **+0.87** (+0.78, +0.93) | 0.69 | -0.20 | +1.65 (1.23) | +2.02 | 9 |
+| **3** | **ACC** | Adrenocortical Cancer | 77 / 128 | **+0.67** (+0.53, +0.79) | 0.75 | +0.62 | +1.73 (1.29) | +0.23 | 22 |
+| **4** | **BLCA** | Bladder Urothelial Carcinoma | 407 / 28 | **+0.63** (+0.61, +0.69) | 0.62 | +0.27 | +0.95 (1.10) | +0.91 | 15 |
+| **5** | **UCS** | Uterine Carcinosarcoma | 57 / 78 | **+0.55** (+0.31, +0.63) | 0.53 | -0.18 | +1.02 (1.13) | +1.32 | 21 |
+| **6** | **HNSC** | Head & Neck Squamous Cell Carcinoma | 518 / 44 | **+0.45** (+0.41, +0.50) | 0.56 | +0.15 | +0.12 (1.08) | +0.79 | 5 |
+| **7** | **UCEC** | Uterine Corpus Endometrioid Carcinoma | 180 / 101 | **+0.31** (+0.17, +0.40) | 0.73 | -0.50 | +0.76 (1.31) | +1.25 | 17 |
+| **8** | **KIRC** | Kidney Clear Cell Carcinoma | 530 / 100 | **+0.24** (+0.21, +0.30) | 0.67 | +0.42 | +1.05 (1.02) | +0.02 | 4 |
 
-**Dispersion matters:** Across all 27 cohorts, within-tumor-type interquartile ranges (IQR **0.27–0.79** on the standardized composite score; `CAT` deficit IQR **0.56–1.41** log2 units) are comparable in magnitude to the separation between adjacent tumor types. Even within high-ranking cohorts, individual tumors span wide redox states — consistent with the literature's emphasis on catalase heterogeneity.
+**Dispersion matters:** Across all 27 cohorts, within-tumor-type interquartile ranges (IQR **0.27–0.79** on the standardized composite score; `CAT` deficit IQR **0.51–1.44** log2 units) are comparable in magnitude to the separation between adjacent tumor types. Even within high-ranking cohorts, individual tumors span wide redox states — consistent with the literature's emphasis on catalase heterogeneity.
 
 ### 3.2 Top Tumor Types by Tumor `TLR2` Expression
 

@@ -1,10 +1,10 @@
 # Priority D: Realistic Independent Contribution Path (No Lab, No Budget, No Travel)
 
-**Context:** Mandi McCartan is finishing a BS in Cybersecurity at Tiffin University, has no wet-lab access, no research budget, and no travel capacity.
+**Context:** Amanda Rae Baker brings nineteen years of nursing experience (including oncology patient care) and combat medic service, is completing a BS in Cybersecurity at Tiffin University, and operates independently without wet-lab access, a research budget, or travel capacity (not a physician; no active clinical licensure asserted).
 
 ---
 
-## 1. Where a Non-Clinician With Cybersecurity Training Actually Has an Edge
+## 1. Where an Independent Contributor With Nursing and Cybersecurity Training Actually Has an Edge
 Most independent science enthusiasts fail by trying to invent a new treatment or train an unvalidated ML model on bad data. By contrast, **cybersecurity training translates directly into high-value computational meta-science**:
 - **Data provenance & integrity auditing** (verifying hashes, release versions, license compliance, cell-line contamination like SMMC-7721/HeLa, and preventing data leakage — which Project MARNOX's `audit.py` already begins doing).
 - **Reproducible pipelines & open-source tooling** (clean Python/R scripts, pinned versions, automated tests, transparent negative-result logging).
