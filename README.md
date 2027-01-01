@@ -1,5 +1,7 @@
 # Project MARNOX — Pharmacological Ascorbate, Peroxide Selectivity & Feasible Fungal Adjuvant Routes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25855757.svg)](https://doi.org/10.5281/zenodo.25855757)
+
 **Project Lead:** Amanda Rae Baker  
 **Last Verified:** December 31, 2026 (all PMIDs and DOIs verified against NCBI PubMed E-utilities and Crossref; clinical trial statuses verified against ClinicalTrials.gov API v2)
 
@@ -44,3 +46,7 @@ This repository focuses on **feasible, evidence-grounded routes** while preservi
 | [`docs/dead-ends.md`](docs/dead-ends.md) | **Preserved negative findings** — CLOSED and WEAK routes (including royal jelly) and search-string audit |
 | [`docs/redox-window-analysis.md`](docs/redox-window-analysis.md) | Pan-cancer TCGA + GTEx redox therapeutic window and TLR2 overlap characterization (8,732 primary tumors, 27 tumor types) |
 | [`analysis/README.md`](analysis/README.md) | Reproducible Python pipeline, SHA-256 data manifest, sensitivity analyses, and `pytest` suite |
+
+## How to cite
+
+Baker AR. Project MARNOX: Fungal Compounds and Pharmacological Ascorbate — Evidence Register, Scoping Review, and Reproducible Analysis. Zenodo; 2027. doi:10.5281/zenodo.25855757
