@@ -210,7 +210,7 @@ Seek qualified academic critique from cancer redox biologists, computational onc
 
 ### Final consistency pass (December 31, 2026)
 
-Completed on `v1.1-hardening`: evidence classification (nine publications: seven primary in vitro experimental reports, one primary in vivo mouse study, one narrative review), qualified comparator wording, peroxide-mechanism qualification, search reporting including CiNii Research and J-STAGE, PRISMA-ScR checklist and flow diagram, computational interpretive limits, Bodeker 2024 details, previous-version DOI labelling, third-party attribution, and biography clarification.
+Completed in v1.1 (merged to `main`, released as v1.1.0, archived as doi:10.5281/zenodo.25857123): evidence classification (nine publications: seven primary in vitro experimental reports, one primary in vivo mouse study, one narrative review), qualified comparator wording, peroxide-mechanism qualification, search reporting including CiNii Research and J-STAGE, PRISMA-ScR checklist and flow diagram, computational interpretive limits, Bodeker 2024 details, previous-version DOI labelling, third-party attribution, and biography clarification.
 
 Still open: three abstract-only full texts unread; four unresolved records; inaccessible databases (Ichushi Web, CNKI, Wanfang, CQVIP and others); incomplete Europe PMC screening and cross-set deduplication; single-reviewer screening; CI workflow not active (to be activated by the author through the GitHub web editor); v1.1 not deposited; publication venue and possible manuscript split undecided.
 

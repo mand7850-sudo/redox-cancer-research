@@ -13,7 +13,7 @@ Locations refer to `manuscript/manuscript.md` unless stated otherwise.
 | 2 | Structured summary | Yes | Abstract (Background, Objectives, Methods, Results, Conclusions). States nine included publications: seven primary in vitro experimental reports, one primary in vivo mouse study, and one narrative review. |
 | 3 | Rationale | Yes | Section 1, Introduction. |
 | 4 | Objectives | Yes | Abstract, Objectives; protocol Section 3. |
-| 5 | Protocol and registration | Yes, with limitation | Section 2.1. Protocol drafted before searches; not prospectively registered. Protocol archived only as part of previous version v1.0.1 (Zenodo DOI 10.5281/zenodo.25855757). v1.1 has not been deposited. Post hoc changes are dated amendments in `manuscript/protocol.md`. |
+| 5 | Protocol and registration | Yes, with limitation | Section 2.1. Protocol drafted before searches; not prospectively registered. Protocol archived on Zenodo with v1.0.1 (10.5281/zenodo.25855758) and with v1.1 (10.5281/zenodo.25857123). Post hoc changes are dated amendments in `manuscript/protocol.md`. |
 | 6 | Eligibility criteria | Yes | Section 2.2; protocol Section 4. |
 | 7 | Information sources | Yes, with limitation | Section 2.3 and Section 3.1 post hoc search record. Searched: PubMed/MEDLINE, Europe PMC, ClinicalTrials.gov, CiNii Research, J-STAGE search API (intermittent), web search, Crossref for metadata. Inaccessible or incompletely searched: Ichushi Web, CNKI, Wanfang, CQVIP, Google Scholar, OpenAlex, BASE, J-GLOBAL. Their contents remain unknown. |
 | 8 | Search | Yes | Section 2.3 gives the prespecified verbatim strings. Section 3.1 gives the exact post hoc strings, all executed December 31, 2026, with per-query retrieved counts. |

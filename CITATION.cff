@@ -40,8 +40,8 @@ license:
 version: 1.1
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25855757
+    value: 10.5281/zenodo.25857123
     description: >-
       Previous-version citation: the archived Zenodo record of v1.0.1.
-      This is not a DOI for version 1.1, which has not been deposited.
-# Version note (v1.1, December 31, 2026): version 1.1 is the development state of branch v1.1-hardening and has not been deposited. The DOI above is the archived v1.0.1 Zenodo record (10.5281/zenodo.25855757), not a v1.1 DOI. A v1.1 Zenodo deposit would be needed before citing v1.1 by its own DOI.
+      Version 1.1 DOI. The concept DOI 10.5281/zenodo.25855757 always resolves to the latest version.
+# Version note (v1.1, January 1, 2027): version 1.1 is archived on Zenodo as 10.5281/zenodo.25857123, deposited from GitHub release v1.1.0. The concept DOI 10.5281/zenodo.25855757 resolves to the latest version; 10.5281/zenodo.25855758 is the earlier v1.0.1 record.

@@ -2,7 +2,7 @@
 
 [![Previous version v1.0.1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25855757.svg)](https://doi.org/10.5281/zenodo.25855757)
 
-*The DOI badge above is the archived previous version, v1.0.1. This v1.1 development branch has not been deposited on Zenodo.*
+*The DOI badge above is the concept DOI, which always resolves to the latest version. Version 1.1 is archived as 10.5281/zenodo.25857123; the earlier v1.0.1 record is 10.5281/zenodo.25855758.*
 
 **Project Lead:** Amanda Rae Baker  
 **Last Verified:** December 31, 2026 (all PMIDs and DOIs verified against NCBI PubMed E-utilities and Crossref; clinical trial statuses verified against ClinicalTrials.gov API v2)
@@ -57,12 +57,12 @@ This repository focuses on **feasible, evidence-grounded routes** while preservi
 
 ## How to cite
 
-Baker AR. Project MARNOX: Fungal Compounds and Pharmacological Ascorbate — Evidence Register, Scoping Review, and Reproducible Analysis. Version 1.1 (development branch `v1.1-hardening`; not yet deposited). Zenodo archive of v1.0.1: doi:10.5281/zenodo.25855757. ORCID: 0009-0008-7561-9832.
+Baker AR. Project MARNOX: Fungal Compounds and Pharmacological Ascorbate — Evidence Register, Scoping Review, and Reproducible Analysis. Version 1.1. Zenodo; 2027. doi:10.5281/zenodo.25857123. Concept DOI (all versions): doi:10.5281/zenodo.25855757. ORCID: 0009-0008-7561-9832.
 
 ## Reproducibility & Continuous Integration
 
 - **Python version:** Pinned to **Python 3.13** (tested locally on Python 3.13.5) with exact dependency versions in [`analysis/requirements.txt`](analysis/requirements.txt).
-- **Automated testing:** A ready-to-enable GitHub Actions workflow is provided at [`analysis/ci/ci.yml`](analysis/ci/ci.yml) to run `pytest -v -rs` on Python 3.13 on pushes to `main` and `v1.1-hardening` and on pull requests targeting `main`. It is not active until it is placed at `.github/workflows/ci.yml`. To activate it, create that file in the GitHub web editor and paste the contents of `analysis/ci/ci.yml` unchanged (or push it with a token that has the `workflow` scope; the PAT used for this branch lacks that scope). Unit tests (including SHA-256 checksum verification pass/fail/force paths and v1.0.1 alias checks) run on every commit; `test_real_dataset_integrity` skips cleanly in CI when the gitignored raw Xena files are absent.
+- **Automated testing:** A ready-to-enable GitHub Actions workflow is provided at [`analysis/ci/ci.yml`](analysis/ci/ci.yml) to run `pytest -v -rs` on Python 3.13 on pushes to `main` and on pull requests targeting `main`. It is active at [`.github/workflows/ci.yml`](.github/workflows/ci.yml) and a copy of the source is kept at `analysis/ci/ci.yml`. Unit tests (including SHA-256 checksum verification pass/fail/force paths and v1.0.1 alias checks) run on every commit; `test_real_dataset_integrity` skips cleanly in CI when the gitignored raw Xena files are absent.
 
 ## AI Assistance Transparency
 
