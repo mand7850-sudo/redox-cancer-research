@@ -22,6 +22,7 @@ All expression and metadata come from the **UCSC Xena Toil RNA-seq Recompute** (
 - Raw data files are **not** committed to Git; `src/download_data.py` downloads them programmatically and writes exact URLs, byte sizes, and SHA-256 checksums to `data/MANIFEST.json` and `data/SHA256SUMS.txt`.
 - Primary analysis compares **TCGA Primary Tumors** against **pooled anatomically matched normal tissue** (GTEx Normal Tissue + TCGA Solid Tissue Normal) for all **27 TCGA tumor types** with $n_{\text{normal}} \ge 10$ (total: **8,732 primary tumor samples**). Six TCGA cohorts without sufficient matched normal tissue (`CHOL`, `DLBC`, `MESO`, `SARC`, `THYM`, `UVM`) are excluded and documented in `src/config.py`.
 - Sensitivity analyses repeat the entire scoring pipeline using **GTEx-only normal** ($n = 25$ cohorts) and **TCGA Solid Tissue Normal only** ($n = 16$ cohorts with $n_{\text{adj}} \ge 10$).
+- **Stress-test update ([SENSITIVITY.md](SENSITIVITY.md)):** Three targeted follow-up sensitivity analyses (`sensitivity_immune.py`, `sensitivity_absolute.py`, `sensitivity_within_tcga.py`) explicitly test myeloid infiltration confounding of bulk `TLR2`, absolute tumor clearance vs. normal-tissue ratio normalization, and within-TCGA tumor-vs-adjacent-normal re-ranking. **`KIRC` is downgraded as confounded on both axes** (high residual tumor `CAT` ~91 TPM, #5 highest of 27; myeloid-driven `TLR2` $\rho = 0.811$, adjusted rank #4 $\to$ #15), **`CESC` cannot be verified within TCGA** ($n_{\text{adj}} = 3$), and **`HNSC` is the only top-tertile overlap cohort that survives all three checks**.
 
 ---
 
@@ -53,6 +54,11 @@ pip install -r requirements.txt
 # Reproduce everything from raw UCSC Xena download to CSVs and PNG/SVG figures (~20-30 s)
 python run_all.py
 
+# Run the three stress-test sensitivity scripts (seed = 42)
+python sensitivity_immune.py
+python sensitivity_absolute.py
+python sensitivity_within_tcga.py
+
 # Run unit and data-integrity tests
 pytest -v
 ```
@@ -66,9 +72,13 @@ Random seed is fixed at `RANDOM_SEED = 42` (`2,000` bootstrap resamples for medi
 ```
 analysis/
 ├── README.md                  # This file
+├── SENSITIVITY.md             # Stress-test verdicts (myeloid, absolute vs ratio, within-TCGA, verified PMIDs)
 ├── requirements.txt           # Pinned Python dependencies
 ├── pytest.ini                 # Pytest configuration
 ├── run_all.py                 # Single deterministic end-to-end entry point
+├── sensitivity_immune.py      # Myeloid/macrophage confound check on bulk TLR2
+├── sensitivity_absolute.py    # Absolute tumor clearance vs. normal-tissue ratio check
+├── sensitivity_within_tcga.py # Within-TCGA tumor vs. adjacent-normal & patient-paired check
 ├── src/
 │   ├── config.py              # Gene modules, directions, TCGA-normal mappings, seed
 │   ├── download_data.py       # Programmatic Xena download + SHA-256 manifest
@@ -85,7 +95,14 @@ analysis/
 │   ├── differential_expression_32genes.csv # Full 27 x 32 tumor-vs-normal statistics
 │   ├── sensitivity_gtex_only.csv          # GTEx-only normal sensitivity check
 │   ├── sensitivity_tcga_adjacent.csv      # TCGA Solid Tissue Normal sensitivity check
-│   └── sensitivity_summary.json           # Spearman correlations & cutoff metadata
+│   ├── sensitivity_summary.json           # Spearman correlations & cutoff metadata
+│   ├── sensitivity_immune_confound.csv    # Per-cohort TLR2 vs. myeloid marker correlations
+│   ├── sensitivity_immune_summary.json    # Pan-cancer immune confound summary
+│   ├── sensitivity_absolute_vs_ratio.csv  # Absolute tumor clearance vs. ratio rankings (27 cohorts)
+│   ├── sensitivity_absolute_summary.json  # Absolute vs. ratio Spearman summary
+│   ├── sensitivity_within_tcga_16cohorts.csv   # Within-TCGA & patient-paired rankings (16 cohorts)
+│   ├── sensitivity_within_tcga_all27_counts.csv # TCGA adjacent-normal eligibility audit (27 cohorts)
+│   └── sensitivity_within_tcga_summary.json    # Within-TCGA Spearman & overlap summary
 └── figures/
     ├── fig1_redox_window_ranking.{png,svg}
     ├── fig2_gene_heatmap.{png,svg}

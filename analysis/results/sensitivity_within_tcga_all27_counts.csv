@@ -1,0 +1,28 @@
+tumor_code,tcga_disease,n_tumor,n_normal_gtex,n_normal_tcga_adj,n_matched_patients,qualifies_within_tcga_ge10,exclusion_reason
+BRCA,Breast Invasive Carcinoma,1092,179,113,112,True,
+KIRC,Kidney Clear Cell Carcinoma,530,28,72,72,True,
+LUAD,Lung Adenocarcinoma,513,288,59,58,True,
+THCA,Thyroid Carcinoma,504,279,59,59,True,
+PRAD,Prostate Adenocarcinoma,495,100,52,52,True,
+LUSC,Lung Squamous Cell Carcinoma,498,288,50,50,True,
+LIHC,Liver Hepatocellular Carcinoma,369,110,50,50,True,
+HNSC,Head & Neck Squamous Cell Carcinoma,518,0,44,43,True,
+COAD,Colon Adenocarcinoma,288,308,41,26,True,
+STAD,Stomach Adenocarcinoma,414,174,36,33,True,
+KIRP,Kidney Papillary Cell Carcinoma,288,28,32,32,True,
+KICH,Kidney Chromophobe,66,28,25,25,True,
+UCEC,Uterine Corpus Endometrioid Carcinoma,180,78,23,7,True,
+BLCA,Bladder Urothelial Carcinoma,407,9,19,19,True,
+ESCA,Esophageal Carcinoma,181,653,13,13,True,
+READ,Rectum Adenocarcinoma,92,308,10,6,True,
+GBM,Glioblastoma Multiforme,153,1152,5,0,False,Only n=5 TCGA Solid Tissue Normal (< 10)
+PAAD,Pancreatic Adenocarcinoma,178,167,4,4,False,Only n=4 TCGA Solid Tissue Normal (< 10)
+CESC,Cervical & Endocervical Cancer,304,10,3,3,False,Only n=3 TCGA Solid Tissue Normal (< 10)
+PCPG,Pheochromocytoma & Paraganglioma,177,128,3,3,False,Only n=3 TCGA Solid Tissue Normal (< 10)
+SKCM,Skin Cutaneous Melanoma,102,556,1,0,False,Only n=1 TCGA Solid Tissue Normal (< 10)
+LAML,Acute Myeloid Leukemia,173,337,0,0,False,Only n=0 TCGA Solid Tissue Normal (< 10)
+ACC,Adrenocortical Cancer,77,128,0,0,False,Only n=0 TCGA Solid Tissue Normal (< 10)
+LGG,Brain Lower Grade Glioma,509,1152,0,0,False,Only n=0 TCGA Solid Tissue Normal (< 10)
+OV,Ovarian Serous Cystadenocarcinoma,419,88,0,0,False,Only n=0 TCGA Solid Tissue Normal (< 10)
+TGCT,Testicular Germ Cell Tumor,148,165,0,0,False,Only n=0 TCGA Solid Tissue Normal (< 10)
+UCS,Uterine Carcinosarcoma,57,78,0,0,False,Only n=0 TCGA Solid Tissue Normal (< 10)

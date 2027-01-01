@@ -1,0 +1,35 @@
+{
+  "random_seed": 42,
+  "note": "Marker-correlation proxy on bulk RNA-seq (not single-cell deconvolution).",
+  "n_samples_total": 8732,
+  "pancancer_sample_level": {
+    "tlr2_vs_core_myeloid_spearman_rho": 0.7209058192501017,
+    "tlr2_vs_core_myeloid_pvalue": 0.0,
+    "tlr2_vs_core_myeloid_ols_r2": 0.5263651899774909,
+    "tlr2_vs_monocyte_spearman_rho": 0.6883088685072898,
+    "tlr2_vs_monocyte_pvalue": 0.0
+  },
+  "cohort_median_level_n27": {
+    "tlr2_vs_core_myeloid_spearman_rho": 0.7570207570207569,
+    "tlr2_vs_core_myeloid_pvalue": 4.870182054581983e-06,
+    "tlr2_vs_monocyte_spearman_rho": 0.7570207570207569,
+    "tlr2_vs_monocyte_pvalue": 4.870182054581983e-06
+  },
+  "within_cohort_median_rho": {
+    "CD68": 0.58882861956587,
+    "CSF1R": 0.6841325179454484,
+    "ITGAM": 0.6420766850190848,
+    "AIF1": 0.5823618083966787,
+    "CD14": 0.5982147126667058,
+    "FCGR3A": 0.611097677603415,
+    "LYZ": 0.48406190674913085,
+    "CD163": 0.5736104474990966,
+    "MRC1": 0.519709622697843,
+    "PTPRC": 0.6306508471883799,
+    "core_myeloid_sig": 0.6920997425293302,
+    "monocyte_sig": 0.6421385372602632
+  },
+  "within_cohort_min_rho_core_myeloid": 0.38371572369187623,
+  "within_cohort_max_rho_core_myeloid": 0.897850628886194,
+  "cohorts_with_rho_core_myeloid_ge_0_70": 13
+}

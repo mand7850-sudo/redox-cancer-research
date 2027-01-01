@@ -1,0 +1,106 @@
+{
+  "random_seed": 42,
+  "n_qualifying_cohorts": 16,
+  "n_excluded_cohorts": 11,
+  "excluded_cohorts": [
+    {
+      "tumor_code": "GBM",
+      "n_tumor": 153,
+      "n_normal_gtex": 1152,
+      "n_normal_tcga_adj": 5
+    },
+    {
+      "tumor_code": "PAAD",
+      "n_tumor": 178,
+      "n_normal_gtex": 167,
+      "n_normal_tcga_adj": 4
+    },
+    {
+      "tumor_code": "CESC",
+      "n_tumor": 304,
+      "n_normal_gtex": 10,
+      "n_normal_tcga_adj": 3
+    },
+    {
+      "tumor_code": "PCPG",
+      "n_tumor": 177,
+      "n_normal_gtex": 128,
+      "n_normal_tcga_adj": 3
+    },
+    {
+      "tumor_code": "SKCM",
+      "n_tumor": 102,
+      "n_normal_gtex": 556,
+      "n_normal_tcga_adj": 1
+    },
+    {
+      "tumor_code": "LAML",
+      "n_tumor": 173,
+      "n_normal_gtex": 337,
+      "n_normal_tcga_adj": 0
+    },
+    {
+      "tumor_code": "ACC",
+      "n_tumor": 77,
+      "n_normal_gtex": 128,
+      "n_normal_tcga_adj": 0
+    },
+    {
+      "tumor_code": "LGG",
+      "n_tumor": 509,
+      "n_normal_gtex": 1152,
+      "n_normal_tcga_adj": 0
+    },
+    {
+      "tumor_code": "OV",
+      "n_tumor": 419,
+      "n_normal_gtex": 88,
+      "n_normal_tcga_adj": 0
+    },
+    {
+      "tumor_code": "TGCT",
+      "n_tumor": 148,
+      "n_normal_gtex": 165,
+      "n_normal_tcga_adj": 0
+    },
+    {
+      "tumor_code": "UCS",
+      "n_tumor": 57,
+      "n_normal_gtex": 78,
+      "n_normal_tcga_adj": 0
+    }
+  ],
+  "spearman_pooled_vs_within_tcga_n16": {
+    "redox_composite": {
+      "rho": 0.6794117647058824,
+      "p": 0.003793432669159745
+    },
+    "clearance_deficit": {
+      "rho": 0.8088235294117646,
+      "p": 0.0001484755922323442
+    },
+    "cat_deficit": {
+      "rho": 0.8411764705882352,
+      "p": 4.44290429431383e-05
+    },
+    "iron_shift": {
+      "rho": 0.9441176470588234,
+      "p": 3.933929195107232e-08
+    }
+  },
+  "spearman_unpaired_adj_vs_patient_paired_clear": {
+    "n": 14,
+    "rho": 0.9252747252747253,
+    "p": 2.136570349610813e-06
+  },
+  "within_tcga_top_tertile_both_cohorts": [
+    "HNSC",
+    "KIRC"
+  ],
+  "within_tcga_upper_right_quadrant_cohorts": [
+    "HNSC",
+    "KIRC",
+    "BRCA",
+    "LUSC"
+  ]
+}

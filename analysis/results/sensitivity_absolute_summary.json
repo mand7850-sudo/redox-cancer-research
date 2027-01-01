@@ -1,0 +1,25 @@
+{
+  "random_seed": 42,
+  "spearman_n27": {
+    "ratio_clear14_vs_abs_tumor_clear14": {
+      "rho": 0.28266178266178266,
+      "p": 0.1531252776472767
+    },
+    "ratio_cat_vs_abs_tumor_cat": {
+      "rho": 0.4993894993894994,
+      "p": 0.008001350213415123
+    },
+    "ratio_composite_vs_abs_composite": {
+      "rho": 0.47130647130647124,
+      "p": 0.013080449191306418
+    },
+    "normal_cat_baseline_vs_cat_deficit": {
+      "rho": 0.5873015873015872,
+      "p": 0.0012786088681232255
+    },
+    "normal_clear14_baseline_vs_clear14_deficit": {
+      "rho": 0.8376068376068376,
+      "p": 5.060957084880478e-08
+    }
+  }
+}
