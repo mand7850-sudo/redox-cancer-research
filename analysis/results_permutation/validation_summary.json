@@ -1,0 +1,249 @@
+{
+  "seed": 42,
+  "n_permutations": 2000,
+  "n_bootstrap": 2000,
+  "hypergeometric_tertile_benchmark": {
+    "n_cohorts": 27.0,
+    "k_top_tertile": 9.0,
+    "expected_overlap": 3.0,
+    "sd_overlap": 1.1766968108291043,
+    "prob_zero_overlap": 0.010373760488176963,
+    "prob_at_least_1_overlap": 0.989626239511823,
+    "prob_at_least_3_overlap": 0.6611552596907289,
+    "prob_specific_cohort_in_both": 0.1111111111111111
+  },
+  "null_1a_within_cohort_tn": {
+    "null_model": "within_cohort_tumor_normal_permutation",
+    "n_permutations": 2000,
+    "n_cohorts": 27,
+    "obs_n_surviving_top_tertile_both": 3,
+    "obs_survivors": [
+      "CESC",
+      "HNSC",
+      "KIRC"
+    ],
+    "null_prob_any_cohort_survives": 1.0,
+    "null_prob_at_least_obs_n_survive": 0.711144427786107,
+    "null_n_survivors_mean": 3.018,
+    "null_n_survivors_sd": 0.9322609909663919,
+    "null_n_survivors_median": 3.0,
+    "null_n_survivors_q025": 1.0,
+    "null_n_survivors_q975": 5.0,
+    "hnsc_null_prob_top_tertile_both": 0.4115,
+    "hnsc_emp_p_upper": 0.0004997501249375312,
+    "hnsc_obs_percentile": 100.0,
+    "paad_emp_p_lower": 0.0004997501249375312,
+    "paad_obs_percentile": 0.0,
+    "paad_null_rank_mean": 11.8825
+  },
+  "null_1b_across_cohort_tumor": {
+    "null_model": "across_cohort_tumor_label_permutation",
+    "n_permutations": 2000,
+    "n_cohorts": 27,
+    "obs_n_surviving_top_tertile_both": 3,
+    "obs_survivors": [
+      "CESC",
+      "HNSC",
+      "KIRC"
+    ],
+    "null_prob_any_cohort_survives": 0.994,
+    "null_prob_at_least_obs_n_survive": 0.7171414292853573,
+    "null_n_survivors_mean": 3.218,
+    "null_n_survivors_sd": 1.197160221648777,
+    "null_n_survivors_median": 3.0,
+    "null_n_survivors_q025": 1.0,
+    "null_n_survivors_q975": 6.0,
+    "hnsc_null_prob_top_tertile_both": 0.0,
+    "hnsc_emp_p_upper": 0.0004997501249375312,
+    "hnsc_obs_percentile": 100.0,
+    "paad_emp_p_lower": 0.0004997501249375312,
+    "paad_obs_percentile": 0.0,
+    "paad_null_rank_mean": 26.448
+  },
+  "null_1c_across_cohort_joint": {
+    "null_model": "across_cohort_joint_label_permutation",
+    "n_permutations": 2000,
+    "n_cohorts": 27,
+    "obs_n_surviving_top_tertile_both": 3,
+    "obs_survivors": [
+      "CESC",
+      "HNSC",
+      "KIRC"
+    ],
+    "null_prob_any_cohort_survives": 0.9965,
+    "null_prob_at_least_obs_n_survive": 0.7426286856571714,
+    "null_n_survivors_mean": 3.266,
+    "null_n_survivors_sd": 1.178532336949062,
+    "null_n_survivors_median": 3.0,
+    "null_n_survivors_q025": 1.0,
+    "null_n_survivors_q975": 6.0,
+    "hnsc_null_prob_top_tertile_both": 0.12,
+    "hnsc_emp_p_upper": 0.0009995002498750624,
+    "hnsc_obs_percentile": 99.95,
+    "paad_emp_p_lower": 0.0004997501249375312,
+    "paad_obs_percentile": 0.0,
+    "paad_null_rank_mean": 14.0955
+  },
+  "null_2_random_gene_sets": {
+    "null_model": "random_size_matched_gene_set_permutation",
+    "n_permutations": 2000,
+    "n_cohorts": 27,
+    "obs_n_surviving_top_tertile_both": 3,
+    "obs_survivors": [
+      "CESC",
+      "HNSC",
+      "KIRC"
+    ],
+    "null_prob_any_cohort_survives": 0.9385,
+    "null_prob_at_least_obs_n_survive": 0.3293353323338331,
+    "null_n_survivors_mean": 2.0435,
+    "null_n_survivors_sd": 1.050313919580633,
+    "null_n_survivors_median": 2.0,
+    "null_n_survivors_q025": 0.0,
+    "null_n_survivors_q975": 4.0,
+    "hnsc_null_prob_top_tertile_both": 0.1595,
+    "hnsc_emp_p_upper": 0.04397801099450275,
+    "hnsc_obs_percentile": 95.65,
+    "paad_emp_p_lower": 0.02448775612193903,
+    "paad_obs_percentile": 2.4,
+    "paad_null_rank_mean": 22.5475,
+    "n_background_genes": 248,
+    "obs_cohort_median_sd": 0.5496358740955951,
+    "null_cohort_median_sd_mean": 0.49679879680758904,
+    "null_cohort_median_sd_q95": 0.6632339391754353,
+    "emp_p_cohort_spread_greater": 0.3053473263368316
+  },
+  "joint_bootstrap_stability": {
+    "n_bootstrap": 2000,
+    "seed": 42,
+    "obs_redox_top33_cut": 0.18538218786052868,
+    "boot_redox_top33_cut_ci95": [
+      0.10966418439124304,
+      0.23546766907013608
+    ],
+    "obs_tlr2_top33_cut": 2.2525,
+    "boot_tlr2_top33_cut_ci95": [
+      2.128,
+      2.303708333333333
+    ],
+    "obs_baseline_top_tertile_both_set": [
+      "CESC",
+      "HNSC",
+      "KIRC"
+    ],
+    "boot_prob_exact_baseline_set": 0.422,
+    "boot_n_survivors_mean": 2.8515,
+    "boot_n_survivors_ci95": [
+      2.0,
+      4.0
+    ],
+    "most_frequent_baseline_sets": [
+      {
+        "set": "CESC,HNSC,KIRC",
+        "count": 844,
+        "prob": 0.422
+      },
+      {
+        "set": "HNSC,KIRC",
+        "count": 531,
+        "prob": 0.2655
+      },
+      {
+        "set": "CESC,HNSC,KIRC,LUSC",
+        "count": 297,
+        "prob": 0.1485
+      },
+      {
+        "set": "HNSC,KIRC,LUSC",
+        "count": 156,
+        "prob": 0.078
+      },
+      {
+        "set": "CESC,HNSC,LUSC",
+        "count": 101,
+        "prob": 0.0505
+      },
+      {
+        "set": "HNSC,LUSC",
+        "count": 54,
+        "prob": 0.027
+      },
+      {
+        "set": "CESC,HNSC",
+        "count": 11,
+        "prob": 0.0055
+      },
+      {
+        "set": "BRCA,CESC,HNSC,KIRC",
+        "count": 2,
+        "prob": 0.001
+      },
+      {
+        "set": "HNSC",
+        "count": 1,
+        "prob": 0.0005
+      },
+      {
+        "set": "BRCA,CESC,HNSC",
+        "count": 1,
+        "prob": 0.0005
+      }
+    ],
+    "multistage_boot_prob_hnsc_survives": 1.0,
+    "multistage_boot_prob_hnsc_sole_survivor": 1.0,
+    "most_frequent_multistage_sets": [
+      {
+        "set": "HNSC",
+        "count": 2000,
+        "prob": 1.0
+      }
+    ]
+  },
+  "rppa_protein_validation": {
+    "rppa_dataset": "TCGA-RPPA-pancan-clean.xena",
+    "rppa_hub": "https://pancanatlas.xenahubs.net",
+    "total_panel_genes": 32,
+    "covered_panel_genes": 5,
+    "panel_coverage_pct": 15.625,
+    "primary_index_genes_total": 17,
+    "primary_index_genes_covered": 3,
+    "primary_index_coverage_pct": 17.647058823529413,
+    "missing_critical_genes": [
+      "CAT",
+      "PRDX2",
+      "PRDX3",
+      "PRDX4",
+      "PRDX5",
+      "PRDX6",
+      "GPX1",
+      "GPX2",
+      "GPX3",
+      "GPX4",
+      "TXN",
+      "TXNRD1",
+      "STEAP3",
+      "SLC40A1",
+      "TLR2"
+    ],
+    "n_matched_primary_tumors": 6124,
+    "n_cohorts_with_ge10_core3_rppa": 26,
+    "cohorts_missing_rppa": [
+      "LAML"
+    ],
+    "proxy_3gene_mrna_vs_3prot_rppa_spearman": {
+      "n": 26,
+      "rho": 0.3941880341880341,
+      "pvalue": 0.046301005587464174
+    },
+    "baseline_17gene_index_vs_3prot_rppa_spearman": {
+      "n": 26,
+      "rho": 0.11863247863247862,
+      "pvalue": 0.56380182098405
+    },
+    "baseline_17gene_index_vs_3gene_mrna_spearman": {
+      "n": 26,
+      "rho": -0.0823931623931624,
+      "pvalue": 0.6890506826294659
+    }
+  }
+}

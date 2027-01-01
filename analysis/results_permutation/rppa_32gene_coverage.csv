@@ -1,0 +1,33 @@
+gene,gene_group,in_primary_redox_index,rppa_covered,rppa_antibody
+CAT,Peroxide Clearance,True,False,
+PRDX1,Peroxide Clearance,True,True,PRDX1
+PRDX2,Peroxide Clearance,True,False,
+PRDX3,Peroxide Clearance,True,False,
+PRDX4,Peroxide Clearance,True,False,
+PRDX5,Peroxide Clearance,True,False,
+PRDX6,Peroxide Clearance,True,False,
+GPX1,Peroxide Clearance,True,False,
+GPX2,Peroxide Clearance,True,False,
+GPX3,Peroxide Clearance,True,False,
+GPX4,Peroxide Clearance,True,False,
+TXN,Peroxide Clearance,True,False,
+TXNRD1,Peroxide Clearance,True,False,
+G6PD,Peroxide Clearance,True,True,G6PD
+SOD1,Superoxide Dismutase,False,False,
+SOD2,Superoxide Dismutase,False,False,
+NFE2L2,Redox Regulation,False,True,NRF2
+KEAP1,Redox Regulation,False,True,KEAP1
+SLC2A1,Ascorbate/Glucose Uptake,False,False,
+SLC23A1,Ascorbate/Glucose Uptake,False,False,
+SLC23A2,Ascorbate/Glucose Uptake,False,False,
+FTH1,Iron Handling,False,False,
+FTL,Iron Handling,False,False,
+TFRC,Iron Handling,True,True,TFRC
+STEAP3,Iron Handling,True,False,
+SLC40A1,Iron Handling,True,False,
+TLR2,Immune / PSK Arm,False,False,
+TLR4,Immune / PSK Arm,False,False,
+CD8A,Immune / PSK Arm,False,False,
+GZMB,Immune / PSK Arm,False,False,
+NKG7,Immune / PSK Arm,False,False,
+PRF1,Immune / PSK Arm,False,False,

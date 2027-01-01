@@ -1,0 +1,53 @@
+# Statistical Validation Summary: Permutation Nulls, TCGA-RPPA Protein Check, and the Pancreatic Cancer Discrepancy
+
+*Prepared for Project MARNOX (Amanda Rae Baker), January 1, 2027. Completed computational validation (seed = 42, $N = 2{,}000$ permutations per null, $B = 2{,}000$ joint bootstrap resamples). Exploratory and hypothesis-generating only; makes no claim of clinical safety or efficacy.*
+
+---
+
+## 1. Permutation Null Validation: The Top-Tertile Intersection Is Not Distinguishable From Chance
+
+In the baseline v1.1 pipeline (`27` TCGA primary tumor cohorts, `8,732` primary tumors), three cohorts fall into the 2D top-tertile intersection of the exploratory redox-expression index and bulk tumor `TLR2` (`in_top_tertile_both`): **CESC** (#2 redox, #9 `TLR2`), **HNSC** (#6 redox, #5 `TLR2`), and **KIRC** (#8 redox, #4 `TLR2`). After applying the three computational stress-tests in `SENSITIVITY.md` (myeloid-adjusted `TLR2`, absolute tumor redox composite, and within-TCGA adjacent-normal verifiability), **HNSC** is the sole remaining candidate.
+
+To test whether this selection beats chance, we reran the entire scoring, global Z-standardization, ranking, and 2/3-quantile cutoff procedure inside each permutation loop under four distinct null models ($N = 2{,}000$, fixed seed `42`):
+
+| Null Model | What It Tests | $P(\ge 1\text{ survivor})$ | Null Mean Survivors (95% range) | $P(\ge 3\text{ survivors})$ | HNSC $P(\text{top-tertile both})$ | HNSC Score Percentile ($p_{\text{upper}}$) | PAAD Score Percentile ($p_{\text{lower}}$) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Exact Hypergeometric ($N=27, K=9, n=9$) | Independent 2D rankings | 98.96% | 3.00 | 66.12% | 11.11% | — | — |
+| **Null 1A**: Within-cohort tumor/normal shuffle | No tumor-normal shift | 100.0% | 3.02 (1–5) | 71.11% | 41.15% | 100.0% ($p = 0.0005$) | 0.0% ($p = 0.0005$) |
+| **Null 1B**: Across-cohort tumor shuffle (fixed normal) | Tumor specificity given organ normal | 99.40% | 3.22 (1–6) | 71.71% | 0.00% | 100.0% ($p = 0.0005$) | 0.0% ($p = 0.0005$) |
+| **Null 1C**: Across-cohort joint tumor+normal shuffle | Full cohort exchangeability | 99.65% | 3.27 (1–6) | 74.26% | 12.00% | 99.95% ($p = 0.0010$) | 0.0% ($p = 0.0005$) |
+| **Null 2**: Random 17-gene panels (248-gene Toil pool) | Specificity of the 17-gene redox panel | 93.85% | 2.04 (0–4) | 32.93% | 15.95% | 95.65% ($p = 0.0440$) | 2.40% ($p = 0.0245$) |
+
+**Key conclusions:**
+1. **Surviving the 2D top-tertile intersection is not evidence of a real pan-cancer redox-immune coupling.** Under independent rankings, 3.0 cohorts are expected to survive by pure combinatorics ($P(\ge 1) = 98.96\%$, $P(\ge 3) = 66.12\%$), matching all three sample-label nulls (mean 3.02–3.27 survivors; $P(\ge 1) \ge 99.4\%$). Under random 17-gene panels (Null 2), at least one cohort still survives 93.85% of the time, HNSC specifically survives 15.95% of the time, and the pan-cancer spread (SD of cohort medians) of the MARNOX 17-gene redox panel (0.550) does not significantly exceed random 17-gene panels (null mean 0.497, $p = 0.305$).
+2. **HNSC's score is tumor-driven and sampling-stable, but not uniquely validated as a redox-panel discovery.** Against sample-label nulls (Nulls 1A–1C), HNSC's observed index (+0.452, rank #6) exceeds chance ($p \le 0.0010$). Crucially, Null 1B shows that replacing HNSC tumors with random pan-cancer tumors against normal head-and-neck tissue drops HNSC to a null median of $-0.106$ (mean rank 16.0), proving HNSC's score is tumor-driven rather than a normal-tissue artifact—in sharp contrast to **KIRC**, whose Null 1B median ($+0.527$, rank #3.0) is actually *higher* than its observed score ($+0.244$, rank #8). However, against random 17-gene panels (Null 2), HNSC sits at the 95.65th percentile ($p_{\text{upper}} = 0.0440$, non-significant after multiple-testing correction across 27 cohorts).
+3. **Uncertainty propagation (joint tumor + normal bootstrap, $B = 2{,}000$):** Propagating sampling error in both tumors and normals through global Z-scoring and 2/3-quantile cutoffs (redox cutoff 95% CI `[0.110, 0.235]`; `TLR2` cutoff 95% CI `[2.128, 2.304]`) shows that the baseline three-cohort set `{CESC, HNSC, KIRC}` is recovered verbatim in only **42.2%** of resamples (CESC survives `TLR2` top-tertile in 62.8%; KIRC survives redox top-tertile in 91.6%; LUSC enters in 30.4%). Within this dataset, HNSC itself is highly sampling-stable: redox rank 95% CI **[5, 7]**, `TLR2` rank 95% CI **[3, 6]**, baseline intersection survival **100.0%**, and multi-stage stress-test sole survival **100.0%**.
+
+---
+
+## 2. Protein-Level Validation (TCGA-RPPA): Severe Coverage Sparsity and Zero Cross-Cohort Concordance for Covered Clearance Enzymes
+
+To test whether transcript abundance tracks protein abundance, we audited all 32 MARNOX panel genes against the UCSC Xena PanCanAtlas TCGA-RPPA dataset (`TCGA-RPPA-pancan-clean.xena`, Synapse `syn4216793.3`, 258 antibodies, 7,744 TCGA samples; 6,124 matched primary tumors across 26 of 27 cohorts, with `LAML` absent). Because PanCanAtlas RPPA covers primary tumors only (no GTEx normal tissues), it tests absolute tumor mRNA versus absolute tumor protein abundance rather than tumor-to-normal ratios.
+
+- **Severe panel sparsity:** Only **5 of 32** panel genes (**15.6%**) and **3 of 17** primary composite index genes (**17.6%**) have RPPA antibody coverage: `PRDX1`, `G6PD`, and `TFRC` (full 6,124-sample coverage across 26 cohorts), plus `NFE2L2` (`NRF2`) and `KEAP1` (only 621 matched tumors across 3 cohorts: `HNSC`, `LUAD`, `LUSC` — 8.1% of PanCanAtlas RPPA). **Catalase (`CAT`), `PRDX2–6`, `GPX1–4`, `TXN`, `TXNRD1`, `STEAP3`, `SLC40A1`, and `TLR2` are completely absent.**
+- **Zero cohort-level concordance for covered peroxide-clearance enzymes:**
+  - **`PRDX1`** ($n = 6{,}124$, 26 cohorts): pan-cancer sample Spearman $\rho = 0.264$ (median within-cohort $\rho = 0.454$), but **cohort-median ranking $\rho = 0.003$ ($p = 0.988$)**. Major disagreements: `LUSC` (mRNA #2 vs. RPPA #21), `LGG` (#20 vs. #2), `ACC` (#24 vs. #7), `OV` (#23 vs. #6), `KICH` (#26 vs. #12), and `HNSC` (#5 vs. #18).
+  - **`G6PD`** ($n = 6{,}124$, 26 cohorts): sample $\rho = 0.249$ (median within-cohort $\rho = 0.306$), **cohort-median ranking $\rho = 0.082$ ($p = 0.692$)**. Major disagreements: `LIHC` (mRNA #26 vs. RPPA #5), `LUSC` (#1 vs. #22), `KIRC` (#25 vs. #9), `KICH` (#23 vs. #7), `BRCA` (#8 vs. #23), `HNSC` (#3 vs. #13), and `PAAD` (#21 vs. #10).
+- **Strong concordance for the iron importer `TFRC`:** Sample $\rho = 0.673$ (median within-cohort $\rho = 0.493$), **cohort-median ranking $\rho = 0.855$ ($p = 2.66 \times 10^{-8}$)** (`HNSC` #7 vs. #6; `PAAD` #16 vs. #22; largest shift `ESCA` #2 vs. #11).
+- **Sparse regulatory markers (3 cohorts only):** `NFE2L2`/`NRF2` shows weak mRNA-protein correlation (sample $\rho = 0.199$, consistent with post-translational KEAP1-mediated regulation); `KEAP1` shows moderate correlation (sample $\rho = 0.547$).
+- **Partial 3-protein proxy composite:** Across 26 cohorts, a 3-protein absolute proxy (`PRDX1`, `G6PD`, `TFRC`) correlates modestly with its 3-gene mRNA counterpart ($\rho = 0.394, p = 0.046$, driven by `TFRC`) and shows **no correlation** with the full 17-gene baseline exploratory redox-expression index ($\rho = 0.119, p = 0.564$).
+
+**Conclusion:** Pan-cancer TCGA-RPPA coverage is far too sparse (17.6% of primary index genes, missing catalase entirely) to validate the transcriptomic index, and for the two covered peroxide-clearance enzymes (`PRDX1` and `G6PD`), bulk mRNA cohort rankings fail completely to predict protein cohort rankings. Direct biochemical measurement of catalase/peroxiredoxin enzyme activity and intracellular $H_2O_2$ clearance rates cannot be replaced by bulk RNA-seq.
+
+---
+
+## 3. Pancreatic Cancer (PAAD) Tension: Why the Index Ranks PAAD Last Despite the Positive Randomized Trial
+
+Refocusing Project MARNOX on pancreatic ductal adenocarcinoma (PAAD) — where the randomized phase II trial by Bodeker et al. (*Redox Biol* 2024, PMID `39369582`) reported median overall survival of 16.0 vs. 8.3 months with adjunctive pharmacological ascorbate — puts the project in direct, explicit tension with its own transcriptomic index, which ranks **PAAD 27th of 27** (`redox_expression_index_median = -1.429`, bootstrap rank 95% CI **[27, 27]**).
+
+The permutation nulls clarify *why* PAAD ranks last and what that means scientifically:
+- **Null 1A & Null 1C:** PAAD's score ($-1.429$) lies at the **0.0th percentile** ($p_{\text{lower}} = 0.0005$); it is not sampling noise.
+- **Null 1B (fixed normal pancreas, random pan-cancer tumors):** Even when PAAD's 178 real tumors are replaced with random pan-cancer tumors, comparing them to GTEx/TCGA normal pancreas yields a null median score of **$-0.905$** (95% range `[-0.992, -0.816]`) and a **null mean rank of 26.4 of 27** (95% range **[26, 27]**). Roughly **63%** of PAAD's extreme negative score is therefore a **normal-pancreas baseline artifact** rather than a tumor-specific redox surplus; the remaining 37% reflects PAAD bulk tumor RNA-seq having higher apparent clearance / lower iron-shift transcripts than average tumors (likely compounded by PAAD's low neoplastic cellularity and dense desmoplastic stroma).
+- **Null 2 (random 17-gene panels):** Even random 17-gene panels place PAAD near the bottom (null median $-0.566$, null mean rank **22.5 of 27**; observed PAAD sits at the 2.4th percentile, $p_{\text{lower}} = 0.0245$), confirming a broad transcriptome-wide tumor-vs-normal pancreas shift rather than a redox-specific signal.
+
+**Implication for Project MARNOX:** Because PAAD ranks 27 of 27 on the bulk RNA-seq index while holding the strongest randomized clinical signal for pharmacological ascorbate, **the bulk tumor-vs-normal mRNA index cannot be used as a patient-selection or tumor-selection biomarker for PAAD**. Either (a) bulk transcriptomics fails to capture functional catalase activity and intracellular $H_2O_2$ clearance in malignant ductal cells (consistent with our RPPA result showing zero cross-cohort mRNA-protein concordance for `PRDX1` and `G6PD` and zero coverage for `CAT`), and/or (b) pharmacological ascorbate susceptibility in PAAD is governed by factors outside a bulk clearance-transcript ratio, such as labile iron availability, KRAS-driven metabolic stress, or tumor-cell-intrinsic redox capacity obscured by desmoplastic stroma. Any pancreatic selectivity framework must therefore measure **functional redox markers (catalase activity, $k_{\text{cell}}$, labile iron) and paired malignant vs. nonmalignant outcomes directly**, rather than relying on bulk RNA-seq ratios.
