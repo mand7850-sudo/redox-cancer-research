@@ -1,4 +1,4 @@
-# Project MARNOX — Harmonized TCGA + GTEx Redox Window & TLR2 Characterization
+# Project MARNOX — Harmonized TCGA + GTEx Exploratory Redox-Expression Index & TLR2 Characterization
 
 **Author:** Amanda Rae Baker (Independent Researcher)  
 **Scope:** Reproducible, descriptive pan-cancer transcriptomic characterization of (a) a composite **predicted redox therapeutic window** (peroxide-clearance deficit + labile-iron shift in primary tumors relative to matched normal tissue) and (b) **TLR2** expression (the innate immune receptor for *Trametes versicolor* polysaccharide-K, PSK) across 27 TCGA cancer types.
@@ -37,7 +37,7 @@ All expression values $x_{i,g}$ are in `log2(TPM + 0.001)`. For each primary tum
 3. **Labile Iron-Availability Shift ($S_{\text{iron}}$):** Mean signed difference across the 3 unambiguous iron transport/reduction genes: `TFRC` (**$+1$**, import), `STEAP3` (**$+1$**, endosomal $Fe^{3+} \to Fe^{2+}$), and `SLC40A1` (**$-1$**, ferroportin export):
    $$S_{\text{iron}}(i) = \frac{1}{3}\big[+(x_{i,\text{TFRC}} - m_{c,\text{TFRC}}) + (x_{i,\text{STEAP3}} - m_{c,\text{STEAP3}}) - (x_{i,\text{SLC40A1}} - m_{c,\text{SLC40A1}})\big]$$
    *Note:* Ferritin subunits (`FTH1`, `FTL`) are reported in the full panel and tested in a sensitivity score (sign $-1$) because their net Fenton role is context-dependent.
-4. **Composite Predicted Redox Window Score ($S_{\text{redox}}$):** Equal-weighted average of across-cohort standardized ($Z$, mean 0, SD 1) sub-scores so neither the 14-gene clearance module nor the 3-gene iron module dominates by gene count:
+4. **Exploratory Redox-Expression Index ($S_{\text{redox}}$; v1.0.1 alias: *Predicted Redox Window Score*, renamed 2026-12-31):** Equal-weighted average of across-cohort standardized ($Z$, mean 0, SD 1) sub-scores so neither the 14-gene clearance module nor the 3-gene iron module dominates by gene count:
    $$S_{\text{redox}}(i) = 0.5 \cdot Z(S_{\text{clear}}(i)) + 0.5 \cdot Z(S_{\text{iron}}(i))$$
 5. **Immune Arm:** Median tumor `TLR2` expression (`log2(TPM + 0.001)` and linear TPM), with `TLR4` and a **CD8/NK Effector Context Score** (mean $Z$ of `CD8A`, `GZMB`, `NKG7`, `PRF1`) reported as microenvironment context.
 
@@ -108,3 +108,12 @@ analysis/
     ├── fig2_gene_heatmap.{png,svg}
     └── fig3_redox_vs_tlr2_overlap.{png,svg}
 ```
+
+
+---
+
+## v1.1 Hardening Notes (December 31, 2026)
+
+- **Python version & CI:** Pinned to **Python 3.13** (tested on 3.13.5) with exact dependencies in `requirements.txt`. A ready-to-enable GitHub Actions workflow is staged at `analysis/ci/ci.yml` (`pytest -v -rs`; copy to `.github/workflows/ci.yml` via GitHub UI or a token with `workflow` scope); `test_real_dataset_integrity` skips cleanly when gitignored raw Xena data is not present locally.
+- **Trusted SHA-256 verification:** `src/download_data.py` verifies downloaded and cached files against `data/SHA256SUMS.txt` using atomic temporary files before replacing any destination. Mismatches raise `ChecksumMismatchError` (naming the file and both hashes) without overwriting valid cached files. Use `python src/download_data.py --force` for a deliberate data refresh that records new checksums, or `--verify-only` to check local files offline.
+- **Preservation of v1.0.1 artifacts:** All v1.0.1 result tables (`results/`) and figures (`figures/`) remain untouched for Zenodo v1.0.1 (`10.5281/zenodo.25855757`) traceability. Running `python run_all.py` writes v1.1 outputs carrying the `redox_expression_index` label (and backward-compatible v1.0.1 aliases) into `results/v1.1/` and `figures/v1.1/`.

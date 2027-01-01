@@ -52,7 +52,7 @@ def _save_dual(fig: plt.Figure, out_stem: Path) -> Tuple[Path, Path]:
 
 
 def plot_redox_ranking(summary: pd.DataFrame, out_stem: Path) -> Tuple[Path, Path]:
-    """Figure 1: Ranked predicted redox window with IQR & 10th-90th dispersion + CAT deficit panel."""
+    """Figure 1: Ranked exploratory redox-expression index with IQR & 10th-90th dispersion + CAT deficit panel."""
     df = summary.sort_values("rank_redox", ascending=True).reset_index(drop=True)
     y = np.arange(len(df))[::-1]
 
@@ -61,7 +61,7 @@ def plot_redox_ranking(summary: pd.DataFrame, out_stem: Path) -> Tuple[Path, Pat
         gridspec_kw={"width_ratios": [1.55, 1.0], "wspace": 0.08},
     )
 
-    # Panel A: Composite Predicted Redox Window Score
+    # Panel A: Exploratory Redox-Expression Index (v1.0.1 alias: redox window score)
     ax1.axvline(0.0, color="#888888", linestyle="--", linewidth=0.9, zorder=1)
     med_cut = float(df["redox_median"].median())
     ax1.axvline(med_cut, color="#2b6cb0", linestyle=":", linewidth=1.0, zorder=1, label=f"Cohort median ({med_cut:+.2f})")
@@ -100,14 +100,14 @@ def plot_redox_ranking(summary: pd.DataFrame, out_stem: Path) -> Tuple[Path, Pat
             tick_label.set_color("#1a4f66")
             tick_label.set_fontweight("bold")
 
-    ax1.set_xlabel("Composite Predicted Redox Window Score (standardized; higher = wider predicted window)")
-    ax1.set_title("A. Composite Redox Window (Median, IQR & P10–P90)")
+    ax1.set_xlabel("Exploratory Redox-Expression Index (standardized; higher = lower clearance & higher iron shift)")
+    ax1.set_title("A. Exploratory Redox-Expression Index (Median, IQR & P10–P90)")
     ax1.grid(axis="x", color="#e2e8f0", linewidth=0.6, zorder=0)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
     legend_handles = [
-        plt.Line2D([0], [0], marker="o", color="#1a5f7a", lw=3, markersize=6, label="Upper-right quadrant (High Redox & High TLR2)"),
+        plt.Line2D([0], [0], marker="o", color="#1a5f7a", lw=3, markersize=6, label="Upper-right quadrant (High Redox Index & High TLR2)"),
         plt.Line2D([0], [0], marker="D", color="#c53030", lw=3, markersize=6, label="Clinical ascorbate benchmark (*)"),
         plt.Line2D([0], [0], marker="o", color="#4a5568", lw=3, markersize=6, label="Other TCGA cohort"),
         plt.Line2D([0], [0], color="#4a5568", alpha=0.4, lw=1.5, label="P10–P90 dispersion (thick bar = IQR)"),
@@ -131,7 +131,7 @@ def plot_redox_ranking(summary: pd.DataFrame, out_stem: Path) -> Tuple[Path, Pat
     ax2.spines["right"].set_visible(False)
 
     fig.suptitle(
-        "Predicted Redox Therapeutic Window Across 27 TCGA Tumor Types (Harmonized TCGA + GTEx)",
+        "Exploratory Redox-Expression Index Across 27 TCGA Tumor Types (Harmonized TCGA + GTEx)",
         fontsize=12.5, fontweight="bold", y=0.995,
     )
     fig.text(
@@ -198,21 +198,21 @@ def plot_gene_heatmap(de_df: pd.DataFrame, summary: pd.DataFrame, out_stem: Path
     cbar = fig.colorbar(im, ax=ax, fraction=0.022, pad=0.02)
     cbar.set_label("Tumor - Matched Normal Median [log2(TPM + 0.001)] (clipped at +/-3)", fontsize=9)
 
-    ax.set_ylabel("TCGA Tumor Type (ordered by Predicted Redox Window rank; * = clinical benchmark)")
+    ax.set_ylabel("TCGA Tumor Type (ordered by Exploratory Redox-Expression Index rank; * = clinical benchmark)")
     ax.set_title(
         "Tumor vs. Matched Normal Differential Expression Across the 32-Gene Redox, Iron & Immune Panel",
         pad=26, fontsize=12, fontweight="bold",
     )
     fig.text(
         0.5, 0.005,
-        "Blue = lower in tumor than matched normal (widens window for clearance genes & SLC40A1); Red = higher in tumor (widens window for TFRC, STEAP3, TLR2).",
+        "Blue = lower in tumor than matched normal (increases index for clearance genes & SLC40A1); Red = higher in tumor (increases index for TFRC, STEAP3, TLR2).",
         ha="center", fontsize=8.2, color="#4a5568", style="italic",
     )
     return _save_dual(fig, out_stem)
 
 
 def plot_redox_vs_tlr2(summary: pd.DataFrame, out_stem: Path) -> Tuple[Path, Path]:
-    """Figure 3: Two-axis scatter of Predicted Redox Window Score vs. Tumor TLR2 Expression."""
+    """Figure 3: Two-axis scatter of Exploratory Redox-Expression Index vs. Tumor TLR2 Expression."""
     df = summary.copy()
     x_cut = float(df["redox_median"].median())
     y_cut = float(df["tlr2_median"].median())
@@ -327,10 +327,10 @@ def plot_redox_vs_tlr2(summary: pd.DataFrame, out_stem: Path) -> Tuple[Path, Pat
 
     ax.set_xlim(x_min, x_max)
     ax.set_ylim(y_min, y_max)
-    ax.set_xlabel("Composite Predicted Redox Window Score (median; 95% bootstrap CI bars)")
+    ax.set_xlabel("Exploratory Redox-Expression Index (median; 95% bootstrap CI bars)")
     ax.set_ylabel("Tumor TLR2 Expression [median log2(TPM + 0.001); 95% bootstrap CI bars]")
     ax.set_title(
-        "Predicted Redox Window vs. Tumor TLR2 Expression Across 27 TCGA Cancer Types",
+        "Exploratory Redox-Expression Index vs. Tumor TLR2 Expression Across 27 TCGA Cancer Types",
         fontsize=12, fontweight="bold",
     )
     ax.grid(True, color="#e2e8f0", linewidth=0.6, zorder=0)

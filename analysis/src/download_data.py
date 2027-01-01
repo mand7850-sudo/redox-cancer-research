@@ -1,24 +1,31 @@
 """Download UCSC Xena Toil harmonized TCGA + GTEx metadata and 32-gene expression matrix.
 
-Records every source URL, dataset version, file size, and SHA-256 checksum to
-data/MANIFEST.json and data/SHA256SUMS.txt for full reproducibility.
+Verifies every downloaded (and cached) file against the trusted SHA-256 checksums
+committed in data/SHA256SUMS.txt before accepting or replacing any file. Fails loudly
+on checksum mismatch without overwriting a valid cached file. Pass --force to perform
+a deliberate data refresh and write updated checksums to data/SHA256SUMS.txt and
+data/MANIFEST.json.
 """
 
 from __future__ import annotations
 
+import argparse
 import gzip
 import hashlib
 import json
+import os
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import pandas as pd
 import xenaPython as xena
 
 ANALYSIS_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ANALYSIS_DIR / "data"
+CHECKSUMS_FILE = DATA_DIR / "SHA256SUMS.txt"
 
 XENA_HUB = "https://toil.xenahubs.net"
 XENA_DATASET = "TcgaTargetGtex_rsem_gene_tpm"
@@ -45,6 +52,21 @@ GENE_SET: List[str] = [
 ]
 
 
+class ChecksumMismatchError(RuntimeError):
+    """Raised when a downloaded or cached file does not match its trusted SHA-256 digest."""
+
+    def __init__(self, filename: str, expected: str, actual: str) -> None:
+        self.filename = filename
+        self.expected = expected
+        self.actual = actual
+        super().__init__(
+            f"SHA-256 checksum mismatch for '{filename}': "
+            f"expected {expected}, got {actual}. "
+            f"Refusing to overwrite or accept unverified file. "
+            f"Pass --force to perform a deliberate data refresh and record new checksums."
+        )
+
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -53,19 +75,90 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def download_url(url: str, dest: Path, force: bool = False) -> None:
-    if dest.exists() and not force:
-        return
-    dest.parent.mkdir(parents=True, exist_ok=True)
+def load_trusted_checksums(checksum_file: Path = CHECKSUMS_FILE) -> Dict[str, str]:
+    """Parse standard sha256sum file ('<sha256>  <filename>') into {filename: sha256}."""
+    trusted: Dict[str, str] = {}
+    if not checksum_file.exists():
+        return trusted
+    for line_no, raw in enumerate(checksum_file.read_text(encoding="utf-8").splitlines(), start=1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split(None, 1)
+        if len(parts) != 2:
+            raise ValueError(f"Malformed checksum line {line_no} in {checksum_file}: {raw!r}")
+        digest, fname = parts[0].lower(), parts[1].strip()
+        trusted[fname] = digest
+    return trusted
+
+
+def verify_checksum(path: Path, expected_sha256: str, label: Optional[str] = None) -> str:
+    """Verify path against expected_sha256; raise ChecksumMismatchError on mismatch."""
+    actual = sha256_file(path)
+    if actual.lower() != expected_sha256.lower():
+        raise ChecksumMismatchError(label or path.name, expected_sha256.lower(), actual.lower())
+    return actual
+
+
+def _download_to_path(url: str, dest: Path) -> None:
     subprocess.run(
         ["curl", "-fSL", "--retry", "3", "-o", str(dest), url],
         check=True,
     )
 
 
-def fetch_gene_matrix(probemap_path: Path, dest_gz: Path, force: bool = False) -> dict:
-    """Query UCSC Xena Toil hub for the exact 32-gene RSEM TPM matrix (log2(tpm+0.001))."""
+def download_url(
+    url: str,
+    dest: Path,
+    force: bool = False,
+    expected_sha256: Optional[str] = None,
+) -> str:
+    """Download url to dest atomically, verifying against expected_sha256 before replacing.
+
+    - If dest already exists and force is False, verify dest against expected_sha256 (if given)
+      and return its digest without re-downloading.
+    - When downloading, write to a temporary file in dest.parent first. If expected_sha256 is
+      provided and force is False, verify the temporary file before replacing dest; on mismatch,
+      remove the temporary file and raise ChecksumMismatchError without touching any existing dest.
+    """
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists() and not force:
+        if expected_sha256 is not None:
+            return verify_checksum(dest, expected_sha256, label=dest.name)
+        return sha256_file(dest)
+
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{dest.name}.", suffix=".tmp", dir=str(dest.parent))
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        _download_to_path(url, tmp_path)
+        if expected_sha256 is not None and not force:
+            digest = verify_checksum(tmp_path, expected_sha256, label=dest.name)
+        else:
+            digest = sha256_file(tmp_path)
+        os.replace(tmp_path, dest)
+        return digest
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise
+
+
+def fetch_gene_matrix(
+    probemap_path: Path,
+    dest_gz: Path,
+    force: bool = False,
+    expected_sha256: Optional[str] = None,
+) -> dict:
+    """Query UCSC Xena Toil hub for the exact 32-gene RSEM TPM matrix (log2(tpm+0.001)).
+
+    Writes to a temporary file first and verifies against expected_sha256 (unless force=True)
+    before atomically replacing dest_gz.
+    """
+    dest_gz.parent.mkdir(parents=True, exist_ok=True)
     if dest_gz.exists() and not force:
+        if expected_sha256 is not None:
+            verify_checksum(dest_gz, expected_sha256, label=dest_gz.name)
         with gzip.open(dest_gz, "rt") as f:
             header = f.readline().strip().split("\t")
         return {
@@ -106,11 +199,22 @@ def fetch_gene_matrix(probemap_path: Path, dest_gz: Path, force: bool = False) -
     df.insert(0, "gene", gene_symbols)
     df.insert(0, "ensembl_id", probe_ids)
 
-    # Write deterministic gzip (mtime=0) so SHA-256 is reproducible across reruns
+    # Write deterministic gzip (mtime=0) to a temp file so SHA-256 can be verified before replace
     csv_bytes = df.to_csv(sep="\t", index=False, float_format="%.6g").encode("utf-8")
-    with dest_gz.open("wb") as raw_f:
-        with gzip.GzipFile(filename=dest_gz.stem, mode="wb", fileobj=raw_f, mtime=0) as gz_f:
-            gz_f.write(csv_bytes)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{dest_gz.name}.", suffix=".tmp", dir=str(dest_gz.parent))
+    os.close(fd)
+    tmp_path = Path(tmp_name)
+    try:
+        with tmp_path.open("wb") as raw_f:
+            with gzip.GzipFile(filename=dest_gz.stem, mode="wb", fileobj=raw_f, mtime=0) as gz_f:
+                gz_f.write(csv_bytes)
+        if expected_sha256 is not None and not force:
+            verify_checksum(tmp_path, expected_sha256, label=dest_gz.name)
+        os.replace(tmp_path, dest_gz)
+    except Exception:
+        if tmp_path.exists():
+            tmp_path.unlink()
+        raise
 
     return {
         "hub": XENA_HUB,
@@ -121,27 +225,45 @@ def fetch_gene_matrix(probemap_path: Path, dest_gz: Path, force: bool = False) -
     }
 
 
-def main(force: bool = False) -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+def main(force: bool = False, data_dir: Path = DATA_DIR, verify_only: bool = False) -> None:
+    data_dir.mkdir(parents=True, exist_ok=True)
+    checksum_file = data_dir / "SHA256SUMS.txt"
+    trusted = load_trusted_checksums(checksum_file)
+
+    if verify_only:
+        if not trusted:
+            raise FileNotFoundError(f"No trusted checksums found at {checksum_file}")
+        for fname, expected in trusted.items():
+            fpath = data_dir / fname
+            if not fpath.exists():
+                raise FileNotFoundError(f"Expected data file missing: {fpath}")
+            verify_checksum(fpath, expected, label=fname)
+            print(f"  OK  {fname:42s} {expected[:16]}...")
+        print(f"Verified {len(trusted)} files against {checksum_file}")
+        return
+
     manifest_files = []
 
     for fname, url in STATIC_FILES.items():
-        dest = DATA_DIR / fname
-        download_url(url, dest, force=force)
+        dest = data_dir / fname
+        expected = None if force else trusted.get(fname)
+        digest = download_url(url, dest, force=force, expected_sha256=expected)
         manifest_files.append(
             {
                 "file": fname,
                 "url": url,
                 "size_bytes": dest.stat().st_size,
-                "sha256": sha256_file(dest),
+                "sha256": digest,
             }
         )
 
-    expr_file = DATA_DIR / "toil_32genes_rsem_tpm.tsv.gz"
+    expr_file = data_dir / "toil_32genes_rsem_tpm.tsv.gz"
+    expected_expr = None if force else trusted.get(expr_file.name)
     meta = fetch_gene_matrix(
-        DATA_DIR / "gencode.v23.annotation.gene.probemap",
+        data_dir / "gencode.v23.annotation.gene.probemap",
         expr_file,
         force=force,
+        expected_sha256=expected_expr,
     )
     manifest_files.append(
         {
@@ -153,25 +275,42 @@ def main(force: bool = False) -> None:
         }
     )
 
-    with (DATA_DIR / "TcgaTargetGtex_rsem_gene_tpm.json").open() as f:
-        dataset_meta = json.load(f)
+    # Only rewrite SHA256SUMS.txt and MANIFEST.json on explicit --force refresh or initial creation
+    if force or not checksum_file.exists():
+        with (data_dir / "TcgaTargetGtex_rsem_gene_tpm.json").open() as f:
+            dataset_meta = json.load(f)
 
-    manifest = {
-        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "source": "UCSC Xena Toil RNA-seq Recompute (TCGA TARGET GTEx)",
-        "dataset_metadata": dataset_meta,
-        "genes": GENE_SET,
-        "files": manifest_files,
-    }
-    (DATA_DIR / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        manifest = {
+            "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "source": "UCSC Xena Toil RNA-seq Recompute (TCGA TARGET GTEx)",
+            "dataset_metadata": dataset_meta,
+            "genes": GENE_SET,
+            "files": manifest_files,
+        }
+        (data_dir / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
-    checksum_lines = [f"{item['sha256']}  {item['file']}" for item in manifest_files]
-    (DATA_DIR / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n")
+        checksum_lines = [f"{item['sha256']}  {item['file']}" for item in manifest_files]
+        checksum_file.write_text("\n".join(checksum_lines) + "\n")
 
-    print(f"Downloaded and checksummed {len(manifest_files)} files in {DATA_DIR}")
+    mode_label = "Refreshed and recorded checksums for" if force else "Verified"
+    print(f"{mode_label} {len(manifest_files)} files in {data_dir}")
     for item in manifest_files:
         print(f"  {item['file']:42s} {item['size_bytes']:>10,d} B  {item['sha256'][:16]}...")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(
+        description="Download and verify UCSC Xena Toil data against committed SHA256SUMS.txt."
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Deliberately re-download all files and overwrite SHA256SUMS.txt and MANIFEST.json.",
+    )
+    parser.add_argument(
+        "--verify-only",
+        action="store_true",
+        help="Verify existing local files against SHA256SUMS.txt without downloading.",
+    )
+    args = parser.parse_args()
+    main(force=args.force, verify_only=args.verify_only)

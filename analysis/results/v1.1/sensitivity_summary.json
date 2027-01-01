@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.1",
+  "index_name": "exploratory_redox_expression_index",
+  "v1_0_1_alias": "redox_window_score",
+  "renamed_date": "2026-12-31",
+  "random_seed": 42,
+  "n_primary_cohorts": 27,
+  "n_primary_tumor_samples": 8732,
+  "excluded_cohorts": {
+    "CHOL": "Cholangiocarcinoma: no GTEx bile duct normal; only n=9 TCGA Solid Tissue Normal (< min threshold of 10).",
+    "DLBC": "Diffuse Large B-Cell Lymphoma: no GTEx lymph node normal and 0 TCGA Solid Tissue Normal.",
+    "MESO": "Mesothelioma: 0 matched normal samples in GTEx or TCGA.",
+    "SARC": "Sarcoma: heterogeneous mesenchymal origins; no single matched GTEx tissue and only n=2 TCGA normal.",
+    "THYM": "Thymoma: no GTEx thymus normal and only n=2 TCGA Solid Tissue Normal.",
+    "UVM": "Uveal Melanoma: 0 matched normal samples in GTEx or TCGA."
+  },
+  "cohort_median_cutoffs": {
+    "redox_expression_index_median": -0.10669216740899912,
+    "redox_median_v1_0_1_alias": -0.10669216740899912,
+    "tlr2_median": 1.6535,
+    "redox_expression_index_top_tertile": 0.18538218786052868,
+    "tlr2_top_tertile": 2.2525
+  },
+  "spearman_sensitivity": {
+    "pooled_vs_gtex_only": {
+      "n": 25,
+      "rho": 0.9423076923076923,
+      "pvalue": 2.0347452275450866e-12
+    },
+    "pooled_vs_tcga_adjacent_only": {
+      "n": 16,
+      "rho": 0.6794117647058824,
+      "pvalue": 0.003793432669159745
+    },
+    "primary_vs_cat_weighted": {
+      "n": 27,
+      "rho": 0.8986568986568987,
+      "pvalue": 1.969179267899894e-10
+    },
+    "primary_vs_with_ferritin": {
+      "n": 27,
+      "rho": 0.8968253968253967,
+      "pvalue": 2.4382964100331236e-10
+    }
+  }
+}

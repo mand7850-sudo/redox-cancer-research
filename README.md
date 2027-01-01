@@ -44,9 +44,29 @@ This repository focuses on **feasible, evidence-grounded routes** while preservi
 | [`docs/citation-audit.md`](docs/citation-audit.md) | 25/25 citation verification audit and PubMed/Crossref verification methodology |
 | [`docs/contribution-path.md`](docs/contribution-path.md) | Independent computational researcher path (Zenodo/OSF DOI, bioRxiv, targeted academic outreach) |
 | [`docs/dead-ends.md`](docs/dead-ends.md) | **Preserved negative findings** — CLOSED and WEAK routes (including royal jelly) and search-string audit |
-| [`docs/redox-window-analysis.md`](docs/redox-window-analysis.md) | Pan-cancer TCGA + GTEx redox therapeutic window and TLR2 overlap characterization (8,732 primary tumors, 27 tumor types) |
-| [`analysis/README.md`](analysis/README.md) | Reproducible Python pipeline, SHA-256 data manifest, sensitivity analyses, and `pytest` suite |
+| [`docs/redox-expression-index-analysis.md`](docs/redox-expression-index-analysis.md) | **v1.1** Exploratory redox-expression index & TLR2 analysis, PAAD/GBM benchmark discrepancy, and v1.0.1 alias map |
+| [`docs/redox-window-analysis.md`](docs/redox-window-analysis.md) | *Archived v1.0.1* pan-cancer TCGA + GTEx characterization (preserved intact for Zenodo v1.0.1 traceability) |
+| [`docs/roadmap.md`](docs/roadmap.md) | Independent AI-assisted evaluation, post-sensitivity candidate revision, and phased development roadmap |
+| [`manuscript/manuscript.md`](manuscript/manuscript.md) | PRISMA-ScR scoping review manuscript ([`.docx`](manuscript/manuscript.docx)) & [protocol](manuscript/protocol.md) ([`.docx`](manuscript/protocol.docx)) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Versioned methodological and software hardening changelog (v1.0.1 and v1.1) |
+| [`analysis/README.md`](analysis/README.md) | Reproducible Python 3.13 pipeline, verified SHA-256 data manifest, sensitivity stress-tests ([`SENSITIVITY.md`](analysis/SENSITIVITY.md)), CI, and `pytest` suite |
 
 ## How to cite
 
 Baker AR. Project MARNOX: Fungal Compounds and Pharmacological Ascorbate — Evidence Register, Scoping Review, and Reproducible Analysis. Zenodo; 2027. doi:10.5281/zenodo.25855757
+
+## Reproducibility & Continuous Integration
+
+- **Python version:** Pinned to **Python 3.13** (tested locally on Python 3.13.5) with exact dependency versions in [`analysis/requirements.txt`](analysis/requirements.txt).
+- **Automated testing:** A ready-to-enable GitHub Actions workflow is provided at [`analysis/ci/ci.yml`](analysis/ci/ci.yml) to run `pytest -v -rs` on Python 3.13 on every push and pull request to `main` (copy to `.github/workflows/ci.yml` via the GitHub web UI or a token with `workflow` scope; the PAT used for this branch lacks GitHub's `workflow` scope). Unit tests (including SHA-256 checksum verification pass/fail/force paths and v1.0.1 alias checks) run on every commit; `test_real_dataset_integrity` skips cleanly in CI when the gitignored raw Xena files are absent.
+
+## AI Assistance Transparency
+
+AI tools were used to assist with literature search execution, citation verification scripting, Python pipeline development, and an independent v1.0.1 methodology audit. All research questions, interpretations, and repository contents were directed and reviewed by Amanda Rae Baker.
+
+## Licensing
+
+This repository uses a dual-licensing arrangement (Copyright © 2027 Amanda Rae Baker):
+
+- **Code & software scripts** (`analysis/` code, tests, `.github/`): licensed under the **MIT License** — see [`LICENSE`](LICENSE).
+- **Documentation, manuscript, protocol, figures & data tables** (`docs/`, `manuscript/`, `README.md`, `CHANGELOG.md`, `analysis/results/`, `analysis/figures/`): licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)** — see [`LICENSE-DOCS`](LICENSE-DOCS).

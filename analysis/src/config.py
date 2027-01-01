@@ -10,9 +10,9 @@ MIN_NORMAL_SAMPLES: int = 10
 N_BOOTSTRAP: int = 2000
 
 # Gene modules and biochemical directions
-# Direction in composite redox window score:
-#   -1 => LOWER tumor expression vs. matched normal WIDENS the predicted redox window
-#   +1 => HIGHER tumor expression vs. matched normal WIDENS the predicted redox window
+# Direction in exploratory redox-expression index (v1.0.1 alias: redox window score; renamed 2026-12-31):
+#   -1 => LOWER tumor expression vs. matched normal INCREASES the exploratory redox-expression index
+#   +1 => HIGHER tumor expression vs. matched normal INCREASES the exploratory redox-expression index
 #    0 => Reported in full differential expression table & heatmap, excluded from primary composite
 #         (e.g., SOD1/SOD2 generate H2O2 rather than clearing it; FTH1/FTL are context-dependent;
 #         NFE2L2/KEAP1 are regulatory/post-translational; SLC2A1/SLC23A1/SLC23A2 are uptake;

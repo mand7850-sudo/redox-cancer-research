@@ -7,9 +7,10 @@
       "orcid": "0009-0008-7561-9832"
     }
   ],
-  "description": "Project MARNOX (Mycelial Adjuvants and Redox-Normalized OXidative therapy) is an independent evidence audit and methodological gap analysis of the co-administration of fungal-derived compounds with pharmacological ascorbate in oncology. Contains a verified core evidence register, a citation audit, a route map of live and closed hypotheses, safety constraints, the clinical trial landscape, and a reproducible TCGA/GTEx redox-window and TLR2 overlap analysis across 27 tumour types and 8,732 samples. Literature synthesis only; no claim of clinical or preclinical efficacy, and not medical advice.",
+  "description": "Project MARNOX (Mycelial Adjuvants and Redox-Normalized OXidative therapy) is an independent evidence audit and methodological gap analysis of the co-administration of fungal-derived compounds with pharmacological ascorbate in oncology. Contains a verified core evidence register, a citation audit, a route map of live and closed hypotheses, safety constraints, the clinical trial landscape, the PRISMA-ScR scoping review manuscript and protocol, and a reproducible TCGA/GTEx exploratory redox-expression index (v1.0.1 alias: redox window score) and TLR2 overlap analysis across 27 tumour types and 8,732 samples. Dual-licensed from v1.1: code under MIT (LICENSE); documentation, manuscript, protocol, figures, and data tables under CC BY 4.0 (LICENSE-DOCS). Literature synthesis and exploratory analysis only; no claim of clinical or preclinical efficacy, and not medical advice.",
   "access_right": "open",
   "license": "cc-by-4.0",
+  "notes": "Dual licensing arrangement (v1.1): software/code in analysis/ and .github/ is licensed under MIT (see LICENSE); documentation, manuscript, protocol, figures, and result tables are licensed under CC BY 4.0 (see LICENSE-DOCS).",
   "keywords": [
     "pharmacological ascorbate",
     "redox biology",

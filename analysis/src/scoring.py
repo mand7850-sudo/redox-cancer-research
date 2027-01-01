@@ -1,4 +1,10 @@
-"""Differential expression, composite redox window scoring, and sensitivity analyses."""
+"""Differential expression, exploratory redox-expression index scoring, and sensitivity analyses.
+
+Note (v1.1, 2026-12-31): Renamed primary composite from 'redox_window_score' (v1.0.1)
+to 'redox_expression_index' so the label does not imply a validated therapeutic window.
+The v1.0.1 column names ('redox_window_score', 'redox_median', 'rank_redox', etc.) are
+preserved as explicit aliases for backward compatibility and Zenodo v1.0.1 traceability.
+"""
 
 from __future__ import annotations
 
@@ -122,7 +128,7 @@ def compute_differential_expression(cohorts: Dict[str, CohortData]) -> pd.DataFr
 
 
 def compute_sample_scores(cohorts: Dict[str, CohortData]) -> pd.DataFrame:
-    """Compute per-sample redox window sub-scores and composite scores for all primary tumors.
+    """Compute per-sample exploratory redox-expression index sub-scores and composites for all primary tumors.
 
     Scoring formula (all inputs in log2(TPM + 0.001)):
       1. clearance_deficit(i) = mean_{g in CLEARANCE_GENES} [ -(x_{i,g} - median_normal_{c,g}) ]
@@ -130,11 +136,12 @@ def compute_sample_scores(cohorts: Dict[str, CohortData]) -> pd.DataFrame:
       3. iron_shift(i)        = mean_{g in {TFRC+, STEAP3+, SLC40A1-}} [ sign(g) * (x_{i,g} - median_normal_{c,g}) ]
       4. iron_shift_ferritin  = same adding FTH1(-1), FTL(-1)
       5. Primary composite:
-            redox_window_score(i) = 0.5 * Z(clearance_deficit(i)) + 0.5 * Z(iron_shift(i))
+            redox_expression_index(i) = 0.5 * Z(clearance_deficit(i)) + 0.5 * Z(iron_shift(i))
+         (v1.0.1 alias: redox_window_score; renamed 2026-12-31)
          where Z(.) standardizes across all primary tumor samples in the cohort (mean=0, sd=1).
       6. Sensitivity composites:
-            redox_window_cat_weighted(i) = (1/3)*Z(cat_deficit) + (1/3)*Z(clearance_deficit) + (1/3)*Z(iron_shift)
-            redox_window_with_ferritin(i) = 0.5*Z(clearance_deficit) + 0.5*Z(iron_shift_ferritin)
+            redox_expression_index_cat_weighted(i) = (1/3)*Z(cat_deficit) + (1/3)*Z(clearance_deficit) + (1/3)*Z(iron_shift)
+            redox_expression_index_with_ferritin(i) = 0.5*Z(clearance_deficit) + 0.5*Z(iron_shift_ferritin)
     """
     frames = []
     for code, c in cohorts.items():
@@ -188,17 +195,21 @@ def compute_sample_scores(cohorts: Dict[str, CohortData]) -> pd.DataFrame:
     all_samples["z_iron_shift"] = _z(all_samples["iron_shift"])
     all_samples["z_iron_shift_ferritin"] = _z(all_samples["iron_shift_ferritin"])
 
-    all_samples["redox_window_score"] = (
+    all_samples["redox_expression_index"] = (
         0.5 * all_samples["z_clearance_deficit"] + 0.5 * all_samples["z_iron_shift"]
     )
-    all_samples["redox_window_cat_weighted"] = (
+    all_samples["redox_expression_index_cat_weighted"] = (
         (1.0 / 3.0) * all_samples["z_cat_deficit"]
         + (1.0 / 3.0) * all_samples["z_clearance_deficit"]
         + (1.0 / 3.0) * all_samples["z_iron_shift"]
     )
-    all_samples["redox_window_with_ferritin"] = (
+    all_samples["redox_expression_index_with_ferritin"] = (
         0.5 * all_samples["z_clearance_deficit"] + 0.5 * all_samples["z_iron_shift_ferritin"]
     )
+    # Explicit v1.0.1 backward-compatible aliases (renamed 2026-12-31)
+    all_samples["redox_window_score"] = all_samples["redox_expression_index"]
+    all_samples["redox_window_cat_weighted"] = all_samples["redox_expression_index_cat_weighted"]
+    all_samples["redox_window_with_ferritin"] = all_samples["redox_expression_index_with_ferritin"]
 
     eff_z = pd.concat([_z(all_samples[f"{g.lower()}_expr"]) for g in EFFECTOR_GENES], axis=1)
     all_samples["effector_context_score"] = eff_z.mean(axis=1)
@@ -218,7 +229,7 @@ def summarize_cohorts(
     for code in sorted(cohorts.keys()):
         c = cohorts[code]
         sub = sample_scores[sample_scores["tumor_code"] == code]
-        rw = sub["redox_window_score"].to_numpy()
+        rw = sub["redox_expression_index"].to_numpy()
         tlr2 = sub["tlr2_expr"].to_numpy()
         cat_d = sub["cat_deficit"].to_numpy()
 
@@ -251,7 +262,17 @@ def summarize_cohorts(
                 "n_normal_gtex": c.n_normal_gtex,
                 "n_normal_tcga": c.n_normal_tcga,
                 "is_clinical_benchmark": code in CLINICAL_BENCHMARK_CODES,
-                # Composite Redox Window Score
+                # Primary: Exploratory Redox-Expression Index (v1.1, renamed 2026-12-31)
+                "redox_expression_index_median": float(rw_med),
+                "redox_expression_index_ci95_lo": rw_ci_lo,
+                "redox_expression_index_ci95_hi": rw_ci_hi,
+                "redox_expression_index_iqr": float(rw_q75 - rw_q25),
+                "redox_expression_index_sd": float(np.std(rw, ddof=1)),
+                "redox_expression_index_q10": float(rw_q10),
+                "redox_expression_index_q25": float(rw_q25),
+                "redox_expression_index_q75": float(rw_q75),
+                "redox_expression_index_q90": float(rw_q90),
+                # Explicit v1.0.1 aliases preserved for Zenodo v1.0.1 traceability
                 "redox_median": float(rw_med),
                 "redox_ci95_lo": rw_ci_lo,
                 "redox_ci95_hi": rw_ci_hi,
@@ -272,9 +293,11 @@ def summarize_cohorts(
                 "iron_shift_iqr": float(
                     sub["iron_shift"].quantile(0.75) - sub["iron_shift"].quantile(0.25)
                 ),
-                # Sensitivity variants
-                "redox_cat_weighted_median": float(sub["redox_window_cat_weighted"].median()),
-                "redox_with_ferritin_median": float(sub["redox_window_with_ferritin"].median()),
+                # Sensitivity variants (v1.1 primary + v1.0.1 aliases)
+                "redox_expression_index_cat_weighted_median": float(sub["redox_expression_index_cat_weighted"].median()),
+                "redox_expression_index_with_ferritin_median": float(sub["redox_expression_index_with_ferritin"].median()),
+                "redox_cat_weighted_median": float(sub["redox_expression_index_cat_weighted"].median()),
+                "redox_with_ferritin_median": float(sub["redox_expression_index_with_ferritin"].median()),
                 # Immune arm (TLR2 & effector context)
                 "tlr2_median": float(t_med),
                 "tlr2_ci95_lo": t_ci_lo,
@@ -288,7 +311,9 @@ def summarize_cohorts(
         )
 
     summary = pd.DataFrame(rows)
-    summary["rank_redox"] = summary["redox_median"].rank(ascending=False, method="min").astype(int)
+    summary["rank_redox_index"] = summary["redox_expression_index_median"].rank(ascending=False, method="min").astype(int)
+    # Explicit v1.0.1 alias for rank_redox_index
+    summary["rank_redox"] = summary["rank_redox_index"]
     summary["rank_tlr2"] = summary["tlr2_median"].rank(ascending=False, method="min").astype(int)
     summary["mean_rank"] = 0.5 * (summary["rank_redox"] + summary["rank_tlr2"])
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -102,6 +103,8 @@ def test_scoring_directionality_and_ranking():
     assert narrow_row["clearance_deficit_median"] < -1.5
     assert wide_row["iron_shift_median"] > 1.5
     assert narrow_row["iron_shift_median"] < -1.5
+    assert wide_row["rank_redox_index"] == 1
+    assert narrow_row["rank_redox_index"] == 2
     assert wide_row["rank_redox"] == 1
     assert narrow_row["rank_redox"] == 2
     assert wide_row["rank_tlr2"] == 1
@@ -143,5 +146,105 @@ def test_real_dataset_integrity():
     assert len(cohorts) == 27
     samples = compute_sample_scores(cohorts)
     summary = summarize_cohorts(cohorts, samples, seed=RANDOM_SEED)
+    assert not summary["redox_expression_index_median"].isna().any()
     assert not summary["redox_median"].isna().any()
     assert not summary["tlr2_median"].isna().any()
+
+
+def test_redox_expression_index_primary_and_v1_0_1_aliases():
+    """Verify v1.1 primary column names and preserved v1.0.1 aliases are identical."""
+    rng = np.random.default_rng(7)
+    n_t, n_n = 15, 15
+    norm_a = pd.DataFrame(rng.normal(5.0, 0.2, size=(n_n, len(ALL_GENES))), columns=ALL_GENES)
+    tum_a = pd.DataFrame(rng.normal(5.0, 0.2, size=(n_t, len(ALL_GENES))), columns=ALL_GENES)
+    tum_a["CAT"] -= 2.0
+    tum_a["TFRC"] += 1.5
+    norm_b = pd.DataFrame(rng.normal(5.0, 0.2, size=(n_n, len(ALL_GENES))), columns=ALL_GENES)
+    tum_b = pd.DataFrame(rng.normal(5.0, 0.2, size=(n_t, len(ALL_GENES))), columns=ALL_GENES)
+    tum_b["CAT"] += 1.0
+    cohorts = {
+        "COHORT_A": CohortData(
+            mapping=TumorMapping("COHORT_A", "Cohort A", "TissueA"),
+            tumor_expr=tum_a, normal_expr=norm_a, n_normal_gtex=n_n, n_normal_tcga=0,
+        ),
+        "COHORT_B": CohortData(
+            mapping=TumorMapping("COHORT_B", "Cohort B", "TissueB"),
+            tumor_expr=tum_b, normal_expr=norm_b, n_normal_gtex=n_n, n_normal_tcga=0,
+        ),
+    }
+    samples = compute_sample_scores(cohorts)
+    summary = summarize_cohorts(cohorts, samples, seed=RANDOM_SEED)
+
+    assert "redox_expression_index" in samples.columns
+    assert "redox_window_score" in samples.columns
+    assert np.allclose(samples["redox_expression_index"], samples["redox_window_score"])
+
+    assert "redox_expression_index_median" in summary.columns
+    assert "rank_redox_index" in summary.columns
+    assert np.allclose(summary["redox_expression_index_median"], summary["redox_median"])
+    assert (summary["rank_redox_index"] == summary["rank_redox"]).all()
+
+
+def test_download_checksum_verification_passes(tmp_path: Path, monkeypatch):
+    """Fresh download matching trusted SHA-256 replaces target cleanly."""
+    from src import download_data
+
+    payload = b"trusted-xena-payload-v1\n"
+    expected = hashlib.sha256(payload).hexdigest()
+    dest = tmp_path / "sample.txt"
+
+    def fake_download(url: str, target: Path) -> None:
+        target.write_bytes(payload)
+
+    monkeypatch.setattr(download_data, "_download_to_path", fake_download)
+    digest = download_data.download_url("https://example.invalid/sample.txt", dest, expected_sha256=expected)
+    assert digest == expected
+    assert dest.read_bytes() == payload
+    # No leftover temporary files
+    assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_download_checksum_mismatch_fails_loudly_and_preserves_cache(tmp_path: Path, monkeypatch):
+    """Checksum mismatch raises ChecksumMismatchError naming file and both hashes, leaving good cache untouched."""
+    from src import download_data
+
+    good_bytes = b"known-good-cached-content\n"
+    bad_bytes = b"corrupted-or-tampered-download\n"
+    expected = hashlib.sha256(good_bytes).hexdigest()
+    actual = hashlib.sha256(bad_bytes).hexdigest()
+
+    dest = tmp_path / "TcgaTargetGTEX_phenotype.txt.gz"
+    dest.write_bytes(good_bytes)
+
+    # First: verify cached good file passes without re-downloading
+    assert download_data.download_url("https://example.invalid/file", dest, expected_sha256=expected) == expected
+
+    # Second: simulate a fresh download (e.g. target absent or corrupted download) with mismatch
+    dest_missing = tmp_path / "fresh.txt"
+
+    def fake_bad_download(url: str, target: Path) -> None:
+        target.write_bytes(bad_bytes)
+
+    monkeypatch.setattr(download_data, "_download_to_path", fake_bad_download)
+    with pytest.raises(download_data.ChecksumMismatchError) as exc_info:
+        download_data.download_url("https://example.invalid/fresh.txt", dest_missing, expected_sha256=expected)
+
+    msg = str(exc_info.value)
+    assert "fresh.txt" in msg
+    assert expected in msg
+    assert actual in msg
+    assert not dest_missing.exists()
+    assert list(tmp_path.glob("*.tmp")) == []
+
+    # Third: if a cached file is corrupted on disk, non-force verification fails loudly
+    dest.write_bytes(bad_bytes)
+    with pytest.raises(download_data.ChecksumMismatchError) as exc_cached:
+        download_data.download_url("https://example.invalid/file", dest, expected_sha256=expected)
+    assert "TcgaTargetGTEX_phenotype.txt.gz" in str(exc_cached.value)
+    assert expected in str(exc_cached.value)
+    assert actual in str(exc_cached.value)
+
+
+def test_download_force_refresh_overwrites_with_new_checksum(tmp_path: Path, monkeypatch):
+    """Explicit force=True allows deliberate refresh even when hash differs from old trusted value."""
+    from src import download_data
