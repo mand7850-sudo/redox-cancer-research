@@ -1,9 +1,9 @@
-# Feasible LIVE Research Routes — Project REDOX
+# Feasible LIVE Research Routes — Project MARNOX
 
 **Last Verified:** December 31, 2026 (all PMIDs/DOIs verified via NCBI PubMed E-utilities and Crossref)  
 **Scope:** Strictly literature and computational/experimental hypothesis mapping. Nothing here is medical advice or to be attempted outside controlled clinical research.
 
-> **Strongest Single Observation Across Project REDOX:** Turkey tail's **PSK** (*Trametes versicolor* standardized mycelial protein-bound polysaccharide) is implicated in **both** top live routes — the sequenced immune-priming axis via TLR2/NK/CD8⁺ T cells (Route 1) and the 1996 direct ascorbyl-radical redox potentiation signal (Route 2). That convergence makes PSK the single fungal candidate worth serious attention. **Route 1 remains the primary recommendation** because sequencing avoids intratumoral pharmacokinetic and chemical-stability barriers.
+> **Strongest Single Observation Across Project MARNOX:** Turkey tail's **PSK** (*Trametes versicolor* standardized mycelial protein-bound polysaccharide) is implicated in **both** top live routes — the sequenced immune-priming axis via TLR2/NK/CD8⁺ T cells (Route 1) and the 1996 direct ascorbyl-radical redox potentiation signal (Route 2). That convergence makes PSK the single fungal candidate worth serious attention. **Route 1 remains the primary recommendation** because sequencing avoids intratumoral pharmacokinetic and chemical-stability barriers.
 
 ---
 

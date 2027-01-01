@@ -1,7 +1,9 @@
-# Project REDOX — Pharmacological Ascorbate, Peroxide Selectivity & Feasible Fungal Adjuvant Routes
+# Project MARNOX — Pharmacological Ascorbate, Peroxide Selectivity & Feasible Fungal Adjuvant Routes
 
 **Project Lead:** Amanda (Mandi) McCartan  
 **Last Verified:** December 31, 2026 (all PMIDs and DOIs verified against NCBI PubMed E-utilities and Crossref; clinical trial statuses verified against ClinicalTrials.gov API v2)
+
+**Project name:** This project is called Project MARNOX, named for Marna. MARNOX is also a study acronym: Mycelial Adjuvants and Redox-Normalized OXidative therapy.
 
 > **Safety & Scope Statement:** This repository contains **literature and evidence-quality research only**. Nothing in this repository is medical advice, a clinical protocol, or a formulation. Direct systemic hydrogen peroxide is dangerous and non-viable; **nothing described here is to be attempted outside controlled clinical research.**
 

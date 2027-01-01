@@ -1,4 +1,4 @@
-# Documented Dead Ends & Weak Routes — Project REDOX
+# Documented Dead Ends & Weak Routes — Project MARNOX
 
 **Last Verified:** December 31, 2026  
 **Purpose:** Preserved separately from [`docs/live-routes.md`](live-routes.md) as **documented negative findings of value**. Ruling out chemical, pharmacokinetic, and redox dead ends prevents wasted effort and makes the remaining live hypotheses sharper and more credible.
@@ -43,7 +43,7 @@
 
 ### 6. Fungal H₂O₂-Generating Enzymes (Glucose Oxidase Nanoreactors) — **WEAK (Bioengineering Only)**
 - **Candidate:** Fungal glucose oxidase (GOx, classically *Aspergillus niger*, not culinary/medicinal mushrooms).
-- **Why WEAK for Project REDOX:** GOx-driven intratumoral H₂O₂/Fenton chemodynamic therapy is real in nanomedicine (139 PubMed hits; e.g., Liu et al. 2019, PMID `31252482`; Zhou et al. 2021, PMID `34606937`; Zhao et al. 2024, PMID `38966876`), but free GOx causes systemic hypoglycemia/H₂O₂ toxicity and immunogenicity unless encapsulated in engineered nanoparticles — strictly a wet-lab nanomedicine track outside medicinal mycology.
+- **Why WEAK for Project MARNOX:** GOx-driven intratumoral H₂O₂/Fenton chemodynamic therapy is real in nanomedicine (139 PubMed hits; e.g., Liu et al. 2019, PMID `31252482`; Zhou et al. 2021, PMID `34606937`; Zhao et al. 2024, PMID `38966876`), but free GOx causes systemic hypoglycemia/H₂O₂ toxicity and immunogenicity unless encapsulated in engineered nanoparticles — strictly a wet-lab nanomedicine track outside medicinal mycology.
 
 ---
 

@@ -1,8 +1,8 @@
-# Citation Audit Report — Project REDOX Transfer
+# Citation Audit Report — Project MARNOX Transfer
 
 **Audit date:** December 31, 2026  
 **Audited by:** Grok Bot (independent verification against NCBI PubMed E-utilities `esummary`/`efetch`, PMC, Crossref REST API, and live HTTP checks)  
-**Scope:** All citations present in the transferred files (`README.md` / Project REDOX v0.1, `source_inventory.csv`, Royal Jelly Addendum, Research Summary) and the transferred Mycology Addendum excerpt (including M08 flagged for special verification).
+**Scope:** All citations present in the transferred files (`README.md` / Project MARNOX v0.1, `source_inventory.csv`, Royal Jelly Addendum, Research Summary) and the transferred Mycology Addendum excerpt (including M08 flagged for special verification).
 
 ---
 
@@ -10,7 +10,7 @@
 
 | Category | Count | Details |
 |---|---:|---|
-| **VERIFIED** (DOI, PMID/PMCID, title, authors, year match real records) | **20** | 3 core Project REDOX papers (D01–D03), 6 audited Mycology papers (M01–M03, M08, M10–M11) + 1 live NCI URL (M12), 9 Royal Jelly papers (RJ01–RJ09) + 1 live MSKCC URL (RJ10) = 18 verified papers + 2 verified clinical reference URLs. |
+| **VERIFIED** (DOI, PMID/PMCID, title, authors, year match real records) | **20** | 3 core Project MARNOX papers (D01–D03), 6 audited Mycology papers (M01–M03, M08, M10–M11) + 1 live NCI URL (M12), 9 Royal Jelly papers (RJ01–RJ09) + 1 live MSKCC URL (RJ10) = 18 verified papers + 2 verified clinical reference URLs. |
 | **MISMATCHED** (real paper, wrong/incomplete metadata or overstated interpretation) | **0** hard metadata mismatches (**1** important statistical nuance flagged on M08; **1** missing PMID on RJ09) | On M08 (PMID 42648714), the pooled OS HR = 0.66 is real, but it is **not statistically significant** (95% CI 0.34–1.28, P = 0.22); must not be cited as a survival benefit. |
 | **UNVERIFIED / FABRICATED** | **0** | None of the 20 accessible entries were fabricated. |
 | **NOT PRESENT IN TRANSFER (UNAUDITED)** | **5** | **M04, M05, M06, M07, M09** were omitted from the truncated Mycology Addendum message excerpt and were not included in any attached file. They remain **UNAUDITED** until the full Mycology Addendum file is provided. |
@@ -24,7 +24,7 @@
 
 ## Detailed Entry-by-Entry Audit
 
-### A. Core Quantitative & Mechanistic Entries (Project REDOX `README.md` & `source_inventory.csv`)
+### A. Core Quantitative & Mechanistic Entries (Project MARNOX `README.md` & `source_inventory.csv`)
 
 | ID | Claimed Citation | PMID / PMCID | DOI | Status | Verified Record & Notes |
 |---|---|---|---|---|---|
