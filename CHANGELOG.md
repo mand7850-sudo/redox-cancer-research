@@ -8,6 +8,19 @@ All notable methodological, software, and documentation changes are recorded her
 
 *Scope: Repository hardening, methodological transparency, and reproducibility fixes only. No new clinical efficacy claims and no new research hypotheses were added.*
 
+### Final Consistency Pass (December 31, 2026, after independent review of commit 0722723)
+
+- **Evidence classification:** The included corpus is stated consistently as nine publications: seven primary in vitro experimental reports, one primary in vivo mouse study, and one narrative review (Konno, 2009, PMID 20360893). The narrative review is not counted as an independent experiment or replication. Overlapping authorship (Satoh/Sakagami, Showa University; the two Zhao 2017 papers and Duan 2017, Lanzhou; Konno 2009, Alexander 2013, and Freilich 2014, New York Medical College) is recorded, and the number of independent experimental datasets is stated as unknown.
+- **Non-malignant comparators:** Absolute statements ("selectivity has still never been measured", "complete absence", "none of the studies included a matched comparator") were replaced with qualified wording. Confirmed absence, not reported, and unknown are distinguished.
+- **Ascorbate and peroxide:** Removed wording implying peroxide-mediated injury cannot occur below a universal ascorbate threshold. Alexander et al., 2013 (PMID 23341484) catalase and glutathione rescue at 200 µM vitamin C is reported as support for peroxide-associated cytotoxicity under those conditions. Peroxide-associated cytotoxicity, pharmacological ascorbate exposure, selective toxicity, and clinical translatability are kept separate. Satoh 1996 and Sakagami 1997 exposures and specificity controls are stated as unconfirmed.
+- **Search reporting:** Corrected statements that Japanese and Chinese databases remained unsearched. CiNii Research and the J-STAGE search API were searched on December 31, 2026. Exact post hoc strings, per-query counts, subscription barriers, failed queries, the English-language search-term restriction, incomplete Europe PMC screening, and incomplete deduplication are documented in manuscript Section 3.1. The prespecified protocol text is unchanged; a dated amendment was added.
+- **PRISMA-ScR:** Added `docs/prisma-scr-checklist.md`, `docs/prisma-scr-flow.md`, and `docs/prisma-scr-flow.png`, and Figure 1 in the manuscript. Unreconstructable denominators are marked unavailable.
+- **Computational interpretation:** Preserved the corrected counts, correlations, and ranks. Added interpretive limits: mathematical coupling, bulk TLR2, myeloid-adjusted regression, HNSC, and the non-validated index. `CAT` is described as transcript expression.
+- **Pancreatic discrepancy:** Bodeker et al., 2024 details completed (36 randomized, 34 treated, median overall survival 16.0 vs. 8.3 months, HR 0.46, 90% CI 0.23–0.92, P = 0.030). PAAD 27/27, GBM 20/27, and the negative VITALITY findings are retained.
+- **Versioning and licensing:** Zenodo DOI 10.5281/zenodo.25855757 is labelled as the previous version, v1.0.1. In `CITATION.cff` it is recorded as an identifier with that description rather than as the top-level DOI of version 1.1. Third-party attribution for UCSC Xena, Toil, TCGA, and GTEx was added to README and LICENSE-DOCS.
+- **Declarations:** Biography states Ohio LPN licensure since 2007, currently inactive licence, nineteen years of nursing including oncology patient care, 68W combat medic service in the Ohio Army National Guard, and BS in cybersecurity at Tiffin University expected spring 2027. Existing disclosures retained; registration and absence of original experimentation stated.
+- **Not done:** No manuscript split, no submission, no Zenodo deposit, no merge, and no CI activation.
+
 ### Methodological & Scientific Changes
 
 1. **Renamed primary composite metric to *exploratory redox-expression index* (`redox_expression_index`)**

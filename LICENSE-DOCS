@@ -37,3 +37,9 @@ Notices:
 
 Full legal code:
 https://creativecommons.org/licenses/by/4.0/legalcode
+
+Third-party data: This licence covers only original documentation and
+applicable original outputs. Third-party source data, including the UCSC Xena
+Toil RNA-seq recompute and the TCGA and GTEx data within it, remain subject to
+their original terms and are not relicensed. See the attribution statement in
+README.md.

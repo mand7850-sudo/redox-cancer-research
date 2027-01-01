@@ -35,7 +35,7 @@ An **independent AI-assisted audit** of the v1.0.1 repository included source-co
 - Evidence registers covering pharmacological ascorbate, H₂O₂-mediated oxidative stress, catalase heterogeneity, iron homeostasis/Fenton chemistry, ferroptosis, fungal-derived immunomodulators (*Trametes versicolor* PSK), TLR2/CD8⁺/NK-cell signaling, and positive, negative, and inconclusive clinical trials.
 - Preserved negative findings and closed hypotheses (`docs/dead-ends.md`), including direct H₂O₂ co-formulation, antioxidant antagonism, and royal jelly/10-HDA.
 - Reproducible pan-cancer transcriptomic pipeline (`analysis/`) across 8,732 primary tumors, 27 TCGA tumor types, and 32 genes from the harmonized UCSC Xena Toil TCGA + GTEx dataset.
-- Four baseline sensitivity checks (independently cross-checked in the v1.0.1 audit) plus three targeted reviewer stress-tests in [`../analysis/SENSITIVITY.md`](../analysis/SENSITIVITY.md): myeloid-infiltration confounding, absolute tumor catalase vs. tumor-to-normal ratio, and within-TCGA adjacent-normal analysis.
+- Four baseline sensitivity checks (independently cross-checked in the v1.0.1 audit) plus three targeted reviewer stress-tests in [`../analysis/SENSITIVITY.md`](../analysis/SENSITIVITY.md): myeloid-infiltration confounding, absolute tumor `CAT` transcript expression vs. tumor-to-normal ratio, and within-TCGA adjacent-normal analysis.
 - v1.1 hardening: trusted SHA-256 checksum verification on download/cache (`analysis/src/download_data.py`), dual licensing (`LICENSE` MIT for code; `LICENSE-DOCS` CC BY 4.0 for docs/manuscript/data), score rename to **exploratory redox-expression index** with v1.0.1 outputs and aliases preserved alongside, GitHub Actions CI workflow staged at `analysis/ci/ci.yml` (pending `.github/workflows/ci.yml` activation), and `CHANGELOG.md`.
 - Research attribution via ORCID (`0009-0008-7561-9832`), `CITATION.cff`, and Zenodo v1.0.1 DOI (`10.5281/zenodo.25855757`).
 
@@ -71,9 +71,9 @@ In v1.0.1, three cancer types fell in the top tertile of both the exploratory re
 
 | Cancer type | Baseline Index / TLR2 Rank | Sensitivity Stress-Test Verdict (Verified in Repository) | Current Status |
 |---|---|---|---|
-| **HNSC** (Head & neck squamous, n = 518) | #6 / #5 | Weakest myeloid confound ($\rho_{\text{core}} = 0.384$, adjusted `TLR2` rank rises **#5 → #3**); genuinely low absolute tumor catalase (4th lowest of 27); ranks **#3 of 16** within TCGA alone. | **Only overlap candidate surviving all three checks** (exploratory only) |
-| **CESC** (Cervical & endocervical, n = 304) | #2 / #9 | Moderate myeloid confound ($\rho_{\text{core}} = 0.524$, adjusted `TLR2` rank #9 → #5); genuinely low absolute tumor catalase (3rd lowest of 27); **cannot be verified within TCGA** ($n_{\text{adj}} = 3 < 10$). | **Unverifiable within TCGA** |
-| **KIRC** (Kidney clear cell, n = 530) | #8 / #4 | **Confounded on both axes:** (1) myeloid-driven `TLR2` ($\rho_{\text{core}} = 0.811$, #3 most myeloid-infiltrated tumor in TCGA; myeloid-adjusted `TLR2` rank drops **#4 → #15**); (2) normal-kidney baseline artifact — despite a large tumor-vs-normal ratio drop, KIRC tumors retain **~91 TPM absolute catalase** (**#5 highest of 27** cancers; on absolute tumor expression, KIRC's rank changes from **#3 → #12** on the 14-gene clearance deficit, **#8 → #23** on the catalase-specific deficit, and **#8 → #23** on the composite exploratory redox-expression index). | **Downgraded — excluded as primary overlap candidate; retained as a secondary mechanistic comparator** |
+| **HNSC** (Head & neck squamous, n = 518) | #6 / #5 | Weakest myeloid confound ($\rho_{\text{core}} = 0.384$, adjusted `TLR2` rank rises **#5 → #3**); genuinely low absolute tumor `CAT` transcript expression (4th lowest of 27); ranks **#3 of 16** within TCGA alone. | **Only overlap candidate surviving all three checks** (exploratory only) |
+| **CESC** (Cervical & endocervical, n = 304) | #2 / #9 | Moderate myeloid confound ($\rho_{\text{core}} = 0.524$, adjusted `TLR2` rank #9 → #5); genuinely low absolute tumor `CAT` transcript expression (3rd lowest of 27); **cannot be verified within TCGA** ($n_{\text{adj}} = 3 < 10$). | **Unverifiable within TCGA** |
+| **KIRC** (Kidney clear cell, n = 530) | #8 / #4 | **Confounded on both axes:** (1) myeloid-driven `TLR2` ($\rho_{\text{core}} = 0.811$, #3 most myeloid-infiltrated tumor in TCGA; myeloid-adjusted `TLR2` rank drops **#4 → #15**); (2) normal-kidney baseline artifact — despite a large tumor-vs-normal ratio drop, KIRC tumors retain **~91 TPM absolute `CAT` transcript expression** (**#5 highest of 27** cancers; on absolute tumor expression, KIRC's rank changes from **#3 → #12** on the 14-gene clearance deficit, **#8 → #23** on the catalase-specific deficit, and **#8 → #23** on the composite exploratory redox-expression index). | **Downgraded — excluded as primary overlap candidate; retained as a secondary mechanistic comparator** |
 
 These rankings identify computational cohorts for future methodological scrutiny, not demonstrated treatment-responsive patient populations.
 
@@ -207,6 +207,12 @@ Seek qualified academic critique from cancer redox biologists, computational onc
 | Clinical validation of MARNOX | Not established | Hypothesis / Planned validation |
 
 ---
+
+### Final consistency pass (December 31, 2026)
+
+Completed on `v1.1-hardening`: evidence classification (nine publications: seven primary in vitro experimental reports, one primary in vivo mouse study, one narrative review), qualified comparator wording, peroxide-mechanism qualification, search reporting including CiNii Research and J-STAGE, PRISMA-ScR checklist and flow diagram, computational interpretive limits, Bodeker 2024 details, previous-version DOI labelling, third-party attribution, and biography clarification.
+
+Still open: three abstract-only full texts unread; four unresolved records; inaccessible databases (Ichushi Web, CNKI, Wanfang, CQVIP and others); incomplete Europe PMC screening and cross-set deduplication; single-reviewer screening; CI workflow not active (to be activated by the author through the GitHub web editor); v1.1 not deposited; publication venue and possible manuscript split undecided.
 
 ## 12. Research Integrity, AI Transparency, and Safety Statement
 
