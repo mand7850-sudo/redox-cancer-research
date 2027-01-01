@@ -2,11 +2,12 @@ MIT License
 
 Scope: This license covers all source code, software scripts, tests, and
 automation workflows in this repository (including `analysis/` code and
-`.github/`). Documentation, manuscript text, figures, and data/result tables
-are licensed separately under Creative Commons Attribution 4.0 International
+`.github/`). Documentation (`docs/`, `README.md`, `CHANGELOG.md`), manuscript and protocol
+files (`manuscript/`), figures (`analysis/figures/`), and data/result tables
+(`analysis/results/`) are licensed separately under Creative Commons Attribution 4.0 International
 (CC BY 4.0); see `LICENSE-DOCS`.
 
-Copyright (c) 2027 Amanda Rae Baker
+Copyright (c) 2027 Amanda Rae Baker (ORCID: 0009-0008-7561-9832)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

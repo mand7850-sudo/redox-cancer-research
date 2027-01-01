@@ -83,6 +83,37 @@
         "n_genes": 32,
         "cached": true
       }
+    },
+    {
+      "file": "toil_myeloid_markers_rsem_tpm.tsv.gz",
+      "url": "https://toil.xenahubs.net/data/ (dataset=TcgaTargetGtex_rsem_gene_tpm, 13 myeloid/monocyte marker genes x 19131 samples)",
+      "size_bytes": 670153,
+      "sha256": "f7e5898affca337a1faff5b2e46d006be5bf689a86c3e2f747f47725307d4d84",
+      "query_metadata": {
+        "hub": "https://toil.xenahubs.net",
+        "dataset": "TcgaTargetGtex_rsem_gene_tpm",
+        "dataset_version": "2016-09-03",
+        "n_samples": 19131,
+        "n_genes": 13,
+        "genes": [
+          "CD68",
+          "CSF1R",
+          "ITGAM",
+          "AIF1",
+          "CD14",
+          "FCGR3A",
+          "LYZ",
+          "S100A8",
+          "S100A9",
+          "CD163",
+          "MRC1",
+          "MS4A6A",
+          "PTPRC"
+        ],
+        "retrieved_by": "sensitivity_immune.py",
+        "retrieved_date": "2026-12-31",
+        "retrieval_date_basis": "local file modification time of the cached matrix (2026-12-31 21:10 ET); the fetch itself did not record a timestamp"
+      }
     }
   ]
 }

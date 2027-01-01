@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -248,3 +249,50 @@ def test_download_checksum_mismatch_fails_loudly_and_preserves_cache(tmp_path: P
 def test_download_force_refresh_overwrites_with_new_checksum(tmp_path: Path, monkeypatch):
     """Explicit force=True allows deliberate refresh even when hash differs from old trusted value."""
     from src import download_data
+
+def _write_sums(path: Path, names, payload: bytes) -> None:
+    digest = hashlib.sha256(payload).hexdigest()
+    path.write_text("".join(f"{digest}  {n}\n" for n in names))
+
+
+def test_normal_mode_fails_when_required_file_missing_from_manifest(tmp_path: Path):
+    """Normal verification mode must fail if a required data file has no trusted SHA-256 entry."""
+    from src import download_data
+
+    payload = b"cached-data\n"
+    required = list(download_data.REQUIRED_DATA_FILES)
+    assert "toil_myeloid_markers_rsem_tpm.tsv.gz" in required
+    for name in required:
+        (tmp_path / name).write_bytes(payload)
+
+    # Complete manifest: verification passes.
+    _write_sums(tmp_path / "SHA256SUMS.txt", required, payload)
+    download_data.main(data_dir=tmp_path, verify_only=True)
+
+    # Drop the myeloid-marker entry: both --verify-only and a normal download run must fail
+    # instead of silently skipping the unlisted file.
+    _write_sums(tmp_path / "SHA256SUMS.txt", required[:-1], payload)
+    with pytest.raises(download_data.MissingChecksumEntryError) as exc_verify:
+        download_data.main(data_dir=tmp_path, verify_only=True)
+    assert "toil_myeloid_markers_rsem_tpm.tsv.gz" in str(exc_verify.value)
+
+    with pytest.raises(download_data.MissingChecksumEntryError) as exc_normal:
+        download_data.main(data_dir=tmp_path, force=False)
+    assert "toil_myeloid_markers_rsem_tpm.tsv.gz" in str(exc_normal.value)
+
+    # A required pipeline file missing from the manifest also fails.
+    _write_sums(tmp_path / "SHA256SUMS.txt", [n for n in required if n != "toil_32genes_rsem_tpm.tsv.gz"], payload)
+    with pytest.raises(download_data.MissingChecksumEntryError) as exc_expr:
+        download_data.main(data_dir=tmp_path, verify_only=True)
+    assert "toil_32genes_rsem_tpm.tsv.gz" in str(exc_expr.value)
+
+
+def test_committed_manifest_covers_every_required_data_file():
+    """The committed SHA256SUMS.txt must list every required data file, including the myeloid markers."""
+    from src import download_data
+
+    trusted = download_data.load_trusted_checksums(DATA_DIR / "SHA256SUMS.txt")
+    download_data.require_complete_checksum_coverage(trusted)
+    manifest = json.loads((DATA_DIR / "MANIFEST.json").read_text())
+    listed = {f["file"] for f in manifest["files"]}
+    assert set(download_data.REQUIRED_DATA_FILES) <= listed

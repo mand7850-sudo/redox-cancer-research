@@ -40,7 +40,7 @@ This disagreement is surfaced in the manuscript abstract (`manuscript/manuscript
 
 ![32-Gene Tumor vs. Matched Normal Differential Expression Heatmap](../analysis/figures/v1.1/fig2_gene_heatmap.svg)
 
-![Exploratory Redox-Expression Index vs. Tumor TLR2 Expression](../analysis/figures/v1.1/fig3_redox_expression_index_vs_tlr2_overlap.svg)
+![Exploratory Redox-Expression Index vs. Bulk Tumor-Tissue TLR2 Expression](../analysis/figures/v1.1/fig3_redox_expression_index_vs_tlr2_overlap.svg)
 
 ---
 
@@ -48,8 +48,8 @@ This disagreement is surfaced in the manuscript abstract (`manuscript/manuscript
 
 Full sensitivity tables and scripts are documented in [`../analysis/SENSITIVITY.md`](../analysis/SENSITIVITY.md). Summary of the three reviewer stress-tests applied to the baseline top-tertile overlap cohorts (CESC, HNSC, KIRC):
 
-1. **Myeloid/macrophage infiltration confound:** Across 8,732 tumors, bulk `TLR2` correlates with myeloid markers at $\rho = 0.721$. In **KIRC**, $\rho = 0.811$ (myeloid-adjusted `TLR2` rank drops **#4 → #15**). In **HNSC**, $\rho = 0.384$ (adjusted `TLR2` rank rises **#5 → #3**).
-2. **Absolute tumor catalase vs. tumor-to-normal ratio:** Normal-tissue baseline catalase predicts apparent clearance deficit across all 27 cohorts ($\rho = 0.84$). **KIRC** drops from normal kidney's extreme baseline yet retains **~91 TPM absolute tumor catalase** (#5 highest of 27; rank falls **#3 → #23**). **CESC** (3rd lowest) and **HNSC** (4th lowest) have genuinely low absolute tumor catalase.
+1. **Myeloid/macrophage infiltration confound:** Bulk `TLR2` is measured in mixed tumor tissue and cannot establish which cell compartment expresses the receptor. Across 8,732 tumors, bulk `TLR2` correlates with myeloid markers at $\rho = 0.721$. In **KIRC**, $\rho = 0.811$ (myeloid-adjusted `TLR2` rank drops **#4 → #15**). In **HNSC**, $\rho = 0.384$ (adjusted `TLR2` rank rises **#5 → #3**).
+2. **Absolute tumor catalase vs. tumor-to-normal ratio:** The normal tissue's 14-gene clearance baseline correlates with the tumor-vs-normal 14-gene clearance deficit across all 27 cohorts at $\rho = 0.838$; the catalase-specific correlation (normal `CAT` baseline vs. `CAT` deficit) is $\rho = 0.587$. The two correlations are not interchangeable. **KIRC** drops from normal kidney's extreme baseline yet retains **~91 TPM absolute tumor catalase** (#5 highest of 27). On absolute tumor expression, KIRC's rank changes from **#3 → #12** on 14-gene clearance deficit, **#8 → #23** on catalase-specific deficit, and **#8 → #23** on the composite exploratory redox-expression index. **CESC** (3rd lowest) and **HNSC** (4th lowest) have genuinely low absolute tumor catalase.
 3. **Within-TCGA adjacent-normal check (removing GTEx platform confound):** Rankings agree with pooled normals at $\rho = 0.68$ overall ($\rho = 0.81$ on clearance deficit). **CESC** has only $n_{\text{adj}} = 3$ adjacent normals and cannot be verified within TCGA. **HNSC** ranks **#3 of 16** eligible cohorts.
 
-**Result:** **KIRC** is downgraded as confounded on both axes, **CESC** is flagged as unverifiable within TCGA, and **HNSC** is the sole overlap cohort surviving all three checks (strictly exploratory).
+**Result:** **KIRC** is downgraded as confounded on both axes, **CESC** is flagged as unverifiable within TCGA, and **HNSC** is the sole overlap cohort surviving all three checks (strictly exploratory). KIRC is retained as a **secondary mechanistic comparator**, not dropped: that its bulk `TLR2` signal is myeloid-associated is itself informative for a mechanism that runs partly through immune activation, but that signal cannot be presented as demonstrated malignant-cell `TLR2` expression.

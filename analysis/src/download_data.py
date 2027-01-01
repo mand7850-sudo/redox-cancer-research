@@ -37,6 +37,15 @@ STATIC_FILES: Dict[str, str] = {
     "TcgaTargetGtex_rsem_gene_tpm.json": f"{XENA_HUB}/download/TcgaTargetGtex_rsem_gene_tpm.json",
 }
 
+# Every data file the analysis pipeline and its sensitivity scripts depend on.
+# Normal (non --force) runs must find a trusted SHA-256 entry for each of these.
+MYELOID_FILE = "toil_myeloid_markers_rsem_tpm.tsv.gz"
+REQUIRED_DATA_FILES: List[str] = [
+    *STATIC_FILES.keys(),
+    "toil_32genes_rsem_tpm.tsv.gz",
+    MYELOID_FILE,  # fetched by sensitivity_immune.py
+]
+
 GENE_SET: List[str] = [
     # Peroxide clearance & NADPH/SOD context (16)
     "CAT", "PRDX1", "PRDX2", "PRDX3", "PRDX4", "PRDX5", "PRDX6",
@@ -65,6 +74,40 @@ class ChecksumMismatchError(RuntimeError):
             f"Refusing to overwrite or accept unverified file. "
             f"Pass --force to perform a deliberate data refresh and record new checksums."
         )
+
+
+class MissingChecksumEntryError(RuntimeError):
+    """Raised when a required data file has no trusted SHA-256 entry in normal verification mode."""
+
+
+def require_complete_checksum_coverage(
+    trusted: Dict[str, str],
+    required: Optional[List[str]] = None,
+    checksum_file: Path = CHECKSUMS_FILE,
+) -> None:
+    """Fail if any required data file is missing from the trusted checksum manifest.
+
+    Without this check, a required file absent from SHA256SUMS.txt would be accepted
+    without verification, because its expected digest would be None.
+    """
+    required = REQUIRED_DATA_FILES if required is None else required
+    missing = [f for f in required if f not in trusted]
+    if missing:
+        raise MissingChecksumEntryError(
+            "Trusted checksum coverage is incomplete in "
+            f"{checksum_file}: no SHA-256 entry for required data file(s): "
+            + ", ".join(missing)
+            + ". Refusing to continue in normal verification mode. "
+            "Restore the committed manifest, or pass --force only for a deliberate data refresh."
+        )
+
+
+def verify_required_file(path: Path, trusted: Dict[str, str]) -> str:
+    """Verify one required data file against the trusted manifest (normal mode)."""
+    require_complete_checksum_coverage(trusted, required=[path.name])
+    if not path.exists():
+        raise FileNotFoundError(f"Expected data file missing: {path}")
+    return verify_checksum(path, trusted[path.name], label=path.name)
 
 
 def sha256_file(path: Path) -> str:
@@ -230,9 +273,13 @@ def main(force: bool = False, data_dir: Path = DATA_DIR, verify_only: bool = Fal
     checksum_file = data_dir / "SHA256SUMS.txt"
     trusted = load_trusted_checksums(checksum_file)
 
-    if verify_only:
-        if not trusted:
+    if not force:
+        # Normal mode: the manifest must cover every required data file, or fail.
+        if not checksum_file.exists():
             raise FileNotFoundError(f"No trusted checksums found at {checksum_file}")
+        require_complete_checksum_coverage(trusted, checksum_file=checksum_file)
+
+    if verify_only:
         for fname, expected in trusted.items():
             fpath = data_dir / fname
             if not fpath.exists():
@@ -275,10 +322,36 @@ def main(force: bool = False, data_dir: Path = DATA_DIR, verify_only: bool = Fal
         }
     )
 
+    # Myeloid-marker matrix used by sensitivity_immune.py. It is fetched by that script,
+    # not here; when present it is verified against the trusted manifest in normal mode.
+    myeloid_file = data_dir / MYELOID_FILE
+    if myeloid_file.exists():
+        myeloid_digest = sha256_file(myeloid_file) if force else verify_required_file(myeloid_file, trusted)
+        manifest_files.append(
+            {
+                "file": MYELOID_FILE,
+                "url": f"{XENA_HUB}/data/ (dataset={XENA_DATASET}, myeloid/monocyte marker genes)",
+                "size_bytes": myeloid_file.stat().st_size,
+                "sha256": myeloid_digest,
+            }
+        )
+
     # Only rewrite SHA256SUMS.txt and MANIFEST.json on explicit --force refresh or initial creation
     if force or not checksum_file.exists():
         with (data_dir / "TcgaTargetGtex_rsem_gene_tpm.json").open() as f:
             dataset_meta = json.load(f)
+
+        # Preserve provenance for a required file that is not present locally during a refresh.
+        manifest_path = data_dir / "MANIFEST.json"
+        if manifest_path.exists():
+            try:
+                previous = json.loads(manifest_path.read_text())
+            except json.JSONDecodeError:
+                previous = {}
+            recorded_now = {item["file"] for item in manifest_files}
+            for item in previous.get("files", []):
+                if item.get("file") in REQUIRED_DATA_FILES and item.get("file") not in recorded_now:
+                    manifest_files.append(item)
 
         manifest = {
             "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -289,7 +362,13 @@ def main(force: bool = False, data_dir: Path = DATA_DIR, verify_only: bool = Fal
         }
         (data_dir / "MANIFEST.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
+        # Keep a trusted entry for a required file that is not present locally during a refresh,
+        # so --force never silently drops it from the manifest.
+        recorded = {item["file"] for item in manifest_files}
         checksum_lines = [f"{item['sha256']}  {item['file']}" for item in manifest_files]
+        for fname in REQUIRED_DATA_FILES:
+            if fname not in recorded and fname in trusted:
+                checksum_lines.append(f"{trusted[fname]}  {fname}")
         checksum_file.write_text("\n".join(checksum_lines) + "\n")
 
     mode_label = "Refreshed and recorded checksums for" if force else "Verified"

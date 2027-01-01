@@ -61,7 +61,7 @@ The computational analysis uses harmonized TCGA and GTEx gene expression data fr
 The analytical framework examines three biological dimensions:
 1. Peroxide-clearance–associated gene expression.
 2. Iron transport and homeostasis–associated gene expression.
-3. Immune signaling associated with `TLR2` and cytotoxic immune-cell markers.
+3. Immune signaling associated with bulk-tissue `TLR2` (which cannot distinguish myeloid-associated from malignant-cell expression) and cytotoxic immune-cell markers.
 
 The analysis is strictly descriptive and hypothesis-generating. In v1.1 (December 31, 2026), the primary composite metric was renamed from *redox window score* (v1.0.1 alias) to **exploratory redox-expression index** (`redox_expression_index`) so the terminology does not imply a validated therapeutic window.
 
@@ -73,7 +73,7 @@ In v1.0.1, three cancer types fell in the top tertile of both the exploratory re
 |---|---|---|---|
 | **HNSC** (Head & neck squamous, n = 518) | #6 / #5 | Weakest myeloid confound ($\rho_{\text{core}} = 0.384$, adjusted `TLR2` rank rises **#5 → #3**); genuinely low absolute tumor catalase (4th lowest of 27); ranks **#3 of 16** within TCGA alone. | **Only overlap candidate surviving all three checks** (exploratory only) |
 | **CESC** (Cervical & endocervical, n = 304) | #2 / #9 | Moderate myeloid confound ($\rho_{\text{core}} = 0.524$, adjusted `TLR2` rank #9 → #5); genuinely low absolute tumor catalase (3rd lowest of 27); **cannot be verified within TCGA** ($n_{\text{adj}} = 3 < 10$). | **Unverifiable within TCGA** |
-| **KIRC** (Kidney clear cell, n = 530) | #8 / #4 | **Confounded on both axes:** (1) myeloid-driven `TLR2` ($\rho_{\text{core}} = 0.811$, #3 most myeloid-infiltrated tumor in TCGA; myeloid-adjusted `TLR2` rank drops **#4 → #15**); (2) normal-kidney baseline artifact — despite a large tumor-vs-normal ratio drop, KIRC tumors retain **~91 TPM absolute catalase** (**#5 highest of 27** cancers; absolute-clearance rank drops **#3 → #23**). | **Downgraded — excluded as primary overlap candidate** |
+| **KIRC** (Kidney clear cell, n = 530) | #8 / #4 | **Confounded on both axes:** (1) myeloid-driven `TLR2` ($\rho_{\text{core}} = 0.811$, #3 most myeloid-infiltrated tumor in TCGA; myeloid-adjusted `TLR2` rank drops **#4 → #15**); (2) normal-kidney baseline artifact — despite a large tumor-vs-normal ratio drop, KIRC tumors retain **~91 TPM absolute catalase** (**#5 highest of 27** cancers; on absolute tumor expression, KIRC's rank changes from **#3 → #12** on the 14-gene clearance deficit, **#8 → #23** on the catalase-specific deficit, and **#8 → #23** on the composite exploratory redox-expression index). | **Downgraded — excluded as primary overlap candidate; retained as a secondary mechanistic comparator** |
 
 These rankings identify computational cohorts for future methodological scrutiny, not demonstrated treatment-responsive patient populations.
 
@@ -132,7 +132,7 @@ Potential biological and technical explanations (all **Hypotheses / Planned Vali
 2. **Transcriptomic limitations:** Bulk mRNA does not measure protein abundance, catalase/peroxiredoxin enzyme activity, or biochemical redox flux.
 3. **Bulk tissue heterogeneity:** Bulk RNA mixes malignant, stromal, and infiltrating immune cells (demonstrated quantitatively in KIRC, $\rho = 0.811$).
 4. **Immune signaling uncertainty:** `TLR2` mRNA alone does not establish functional immune responsiveness or PSK benefit.
-5. **Reference population bias:** Normal-tissue baseline catalase drives much of the tumor-to-normal ratio deficit ($\rho = 0.84$ across cohorts).
+5. **Reference population bias:** The normal-tissue baseline drives much of the tumor-to-normal ratio deficit. The normal 14-gene clearance baseline vs. the tumor-normal 14-gene clearance deficit correlates at $\rho = 0.838$ across cohorts; the catalase-specific correlation (normal `CAT` vs. `CAT` deficit) is $\rho = 0.587$. These are different correlations and are not interchangeable.
 6. **Scoring assumptions:** Gene directions and composite weights are exploratory and unvalidated.
 7. **Uncertainty estimation:** Bootstrap CIs do not propagate uncertainty from reference selection or cross-cohort Z-standardization.
 8. **Clinical translation:** Separate ascorbate and PSK findings do not establish safety or efficacy of combined use.

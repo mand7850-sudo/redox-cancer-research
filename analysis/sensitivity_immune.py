@@ -62,7 +62,13 @@ FOCUS_COHORTS = ("KIRC", "HNSC", "CESC", "LUSC")
 
 def fetch_or_load_myeloid_matrix() -> pd.DataFrame:
     """Load cached myeloid marker matrix or fetch from UCSC Xena Toil hub."""
-    if not MYELOID_CACHE.exists():
+    from src.download_data import load_trusted_checksums, verify_required_file
+
+    trusted = load_trusted_checksums(DATA_DIR / "SHA256SUMS.txt")
+    if MYELOID_CACHE.exists():
+        # Cached file: verify against the trusted manifest before use.
+        verify_required_file(MYELOID_CACHE, trusted)
+    else:
         pm = pd.read_csv(DATA_DIR / "gencode.v23.annotation.gene.probemap", sep="\t")
         matched = pm[pm["gene"].isin(ALL_MYELOID_GENES)].copy()
         missing = sorted(set(ALL_MYELOID_GENES) - set(matched["gene"]))
@@ -90,9 +96,25 @@ def fetch_or_load_myeloid_matrix() -> pd.DataFrame:
         df.insert(0, "gene", gene_symbols)
         df.insert(0, "ensembl_id", probe_ids)
 
-        with MYELOID_CACHE.open("wb") as raw_fh:
-            with gzip.GzipFile(filename="", mode="wb", fileobj=raw_fh, mtime=0) as gz_fh:
-                gz_fh.write(df.to_csv(sep="\t", index=False).encode("utf-8"))
+        import os
+        import tempfile
+
+        # Write to a temporary file and verify against the trusted manifest before accepting it.
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{MYELOID_CACHE.name}.", suffix=".tmp", dir=str(DATA_DIR))
+        os.close(fd)
+        tmp_path = Path(tmp_name)
+        try:
+            with tmp_path.open("wb") as raw_fh:
+                with gzip.GzipFile(filename="", mode="wb", fileobj=raw_fh, mtime=0) as gz_fh:
+                    gz_fh.write(df.to_csv(sep="\t", index=False).encode("utf-8"))
+            from src.download_data import require_complete_checksum_coverage, verify_checksum
+            require_complete_checksum_coverage(trusted, required=[MYELOID_CACHE.name])
+            verify_checksum(tmp_path, trusted[MYELOID_CACHE.name], label=MYELOID_CACHE.name)
+            os.replace(tmp_path, MYELOID_CACHE)
+        except Exception:
+            if tmp_path.exists():
+                tmp_path.unlink()
+            raise
 
     raw = pd.read_csv(MYELOID_CACHE, sep="\t")
     mat = raw.drop(columns=["ensembl_id"], errors="ignore").set_index("gene").T

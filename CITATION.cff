@@ -34,6 +34,9 @@ keywords:
   - oncology
   - scoping review
   - reproducible research
-license: CC-BY-4.0
-version: 1.0.1
+license:
+  - MIT
+  - CC-BY-4.0
+version: 1.1
 doi: 10.5281/zenodo.25855757
+# Version note (v1.1, December 31, 2026): version 1.1 is the development state of branch v1.1-hardening and has not been deposited. The DOI above is the archived v1.0.1 Zenodo record (10.5281/zenodo.25855757), not a v1.1 DOI. A v1.1 Zenodo deposit would be needed before citing v1.1 by its own DOI.
