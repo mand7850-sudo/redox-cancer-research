@@ -1,6 +1,6 @@
 # Project MARNOX — Harmonized TCGA + GTEx Redox Window & TLR2 Characterization
 
-**Author:** Amanda (Mandi) McCartan (Independent Researcher)  
+**Author:** Amanda Rae Baker (Independent Researcher)  
 **Scope:** Reproducible, descriptive pan-cancer transcriptomic characterization of (a) a composite **predicted redox therapeutic window** (peroxide-clearance deficit + labile-iron shift in primary tumors relative to matched normal tissue) and (b) **TLR2** expression (the innate immune receptor for *Trametes versicolor* polysaccharide-K, PSK) across 27 TCGA cancer types.
 
 > **Hard Scientific & Safety Notice:** This is **descriptive bulk mRNA characterization only**. No public dataset pairs cancer cell lines (or matched nonmalignant comparators) with measured pharmacological-range (millimolar) ascorbate or direct H₂O₂ sensitivity at the scale required for validated predictive modeling (see `docs/modeling-feasibility.md` / `03_modeling_feasibility_note.md`). **No predictive model is built or implied here.** Bulk mRNA expression is not protein abundance or enzymatic activity, bulk tissue is not single-cell, and none of these results demonstrate selective cytotoxicity, clinical efficacy, or a safe regimen. Direct systemic hydrogen peroxide is dangerous and non-viable.
