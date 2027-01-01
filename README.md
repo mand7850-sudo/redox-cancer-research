@@ -13,6 +13,10 @@
 
 ---
 
+## What This Is, In Three Sentences
+
+This repository audits whether hydrogen peroxide can be made selectively toxic to tumors, and finds that the only serious clinical route is pharmacological high-dose intravenous ascorbate, which generates a localized peroxide flux in tumor tissue rather than being given as peroxide itself. It pairs a citation-verified evidence review of that literature, including the large trials that failed, with a reproducible TCGA/GTEx analysis ranking 27 cancer types by how far their peroxide-clearing capacity falls short of matched normal tissue. It makes no claim that any approach described here is safe or effective in patients: the ranking is exploratory and hypothesis-generating, and its single surviving candidate cohort has not yet been tested against a permutation null.
+
 ## Core Hypothesis (Plain Language)
 
 Hydrogen peroxide (H₂O₂) is cytotoxic to any cell, so therapeutic utility depends entirely on **selectivity**. Many tumors clear H₂O₂ more slowly than matched normal tissues due to lower or heterogeneous catalase and peroxiredoxin activity (Doskey et al. *Redox Biol* 2016, PMID `27833040`; Klingelhoeffer et al. *BMC Complement Altern Med* 2012, PMID `22551313`) and carry elevated labile intracellular iron that converts H₂O₂ into hydroxyl radicals via Fenton chemistry (Schoenfeld et al. *Cancer Cell* 2017, PMID `28366679`).
